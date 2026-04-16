@@ -1,0 +1,22 @@
+{
+  "name": "latam-promo-dashboard-backend",
+  "version": "1.0.0",
+  "description": "Playwright-backed scraper API for the LATAM promo dashboard. Verifies whether promotions from the CSV are live on lentesplus.com.",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "p-limit": "^6.1.0",
+    "playwright": "^1.48.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -5,6 +5,14 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      // Backend Express + Playwright (ver carpeta backend/).
+      // Arrancar con: cd backend && npm run dev
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+        // Si el backend está apagado, dejamos que el frontend reciba el
+        // error y caiga al modo mock — sin reventar todo el dev server.
+      },
       '/sheet-csv': {
         target: 'https://docs.google.com',
         changeOrigin: true,

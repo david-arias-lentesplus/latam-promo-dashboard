@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Search, RefreshCw, Filter, AlertTriangle, CheckCircle, Clock, Image,
-  MessageSquare, Radar, Loader2, X
+  MessageSquare, Radar, Loader2, X, Link2, Wifi, WifiOff
 } from 'lucide-react'
 import { getPromoStatus, getStatusConfig, formatDate } from '../utils/dateUtils'
 import { getActiveCount, hasBannerCopy, hasWhatsApp } from '../utils/filterUtils'
-import { runScrape, summarize, isDiscrepancy } from '../utils/scraper'
+import {
+  runScrape, summarize, isDiscrepancy, scrapSingleRow, getBackendHealth,
+} from '../utils/scraper'
+import UrlMappingsPanel from './UrlMappingsPanel'
 import { PAIS_NOMBRES } from '../data/mockData'
 
 const PAIS_FLAGS = { CL: '🇨🇱', MX: '🇲🇽', CO: '🇨🇴', AR: '🇦🇷', BR: '🇧🇷' }
@@ -14,10 +17,23 @@ export default function TrackingTable({ data, selectedPais }) {
   const [search, setSearch] = useState('')
   const [filterStatus, setFilterStatus] = useState('Todos')
 
-  // --- Scraping state (front-end scaffold, backend pending) ---------------
+  // --- Scraping state ------------------------------------------------------
   const [scraping, setScraping] = useState(false)
   const [scrapeProgress, setScrapeProgress] = useState(0)
   const [scrapeResults, setScrapeResults] = useState(null)
+  const [showUrlPanel, setShowUrlPanel] = useState(false)
+  const [backend, setBackend] = useState({ ok: false, mode: null })
+  const [singleScraping, setSingleScraping] = useState(null) // sku que se está re-scrapeando
+
+  // Detectamos si el backend está vivo para decidir mock vs remote.
+  useEffect(() => {
+    let mounted = true
+    getBackendHealth().then((h) => { if (mounted) setBackend(h) })
+    const id = setInterval(() => {
+      getBackendHealth().then((h) => { if (mounted) setBackend(h) })
+    }, 30000)
+    return () => { mounted = false; clearInterval(id) }
+  }, [])
 
   const filtered = data.filter(item => {
     const matchPais = !selectedPais || selectedPais === 'Todos' || item.pais === selectedPais
@@ -34,7 +50,8 @@ export default function TrackingTable({ data, selectedPais }) {
     ? Math.round(((scrapeResults.total - scrapeResults.discrepancias) / Math.max(1, scrapeResults.total)) * 1000) / 10
     : (data.length > 0 ? 99.2 : 0)
 
-  // Llama al scraper (modo mock por ahora; modo 'remote' cuando haya backend).
+  // Llama al scraper. Si el backend Playwright está arriba, usa 'remote'
+  // (Chromium real contra lentesplus.com); de lo contrario cae a mock.
   const beginScrap = async () => {
     setScraping(true)
     setScrapeProgress(0)
@@ -43,15 +60,35 @@ export default function TrackingTable({ data, selectedPais }) {
     const sample = filtered.length > 0 ? filtered : data
     const subset = sample.slice(0, 120) // cap para UI responsiva
 
+    const mode = backend?.ok ? 'remote' : 'mock'
     const verdicts = await runScrape(subset, {
-      mode: 'mock',
+      mode,
       onProgress: (done, total) => {
         setScrapeProgress(Math.round((done / total) * 100))
       },
     })
     const summary = summarize(verdicts)
-    setScrapeResults({ ...summary, verdicts })
+    setScrapeResults({ ...summary, verdicts, mode })
     setScraping(false)
+  }
+
+  // Re-scrap individual de una fila (botón Sync Web a la derecha).
+  const beginScrapSingle = async (item) => {
+    setSingleScraping(item.sku || item.id)
+    try {
+      const v = await scrapSingleRow(item)
+      // Reemplazar el verdict de esa fila si ya hay scrapeResults.
+      setScrapeResults((prev) => {
+        const verdicts = prev?.verdicts ? [...prev.verdicts] : []
+        const idx = verdicts.findIndex((r) => r.id === v.id || r.sku === v.sku)
+        if (idx >= 0) verdicts[idx] = v
+        else verdicts.push(v)
+        const summary = summarize(verdicts)
+        return { ...summary, verdicts, mode: prev?.mode || (backend?.ok ? 'remote' : 'mock') }
+      })
+    } finally {
+      setSingleScraping(null)
+    }
   }
 
   const cancelScrape = () => {
@@ -67,7 +104,31 @@ export default function TrackingTable({ data, selectedPais }) {
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-1">LATAM Operations</p>
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-headline font-extrabold text-gray-900">Tracking Status</h2>
-          <div className="flex gap-2">
+          <div className="flex gap-2 items-center">
+            {/* Estado del backend */}
+            <span
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full ${
+                backend?.ok
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-700 border border-amber-200'
+              }`}
+              title={
+                backend?.ok
+                  ? `Backend Playwright en línea (modo ${backend.mode})`
+                  : 'Backend offline — usando datos simulados'
+              }
+            >
+              {backend?.ok ? <Wifi size={11} /> : <WifiOff size={11} />}
+              {backend?.ok ? `Backend: ${backend.mode}` : 'Backend offline'}
+            </span>
+            <button
+              onClick={() => setShowUrlPanel(true)}
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+              title="Mapeo SKU → URL del producto en lentesplus.com"
+            >
+              <Link2 size={14} />
+              Mapeo de URLs
+            </button>
             <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
               <Filter size={14} />
               Filters
@@ -84,6 +145,10 @@ export default function TrackingTable({ data, selectedPais }) {
           </div>
         </div>
       </div>
+
+      {showUrlPanel && (
+        <UrlMappingsPanel onClose={() => setShowUrlPanel(false)} rows={data} />
+      )}
 
       {/* Scrape progress / results banner */}
       {(scraping || scrapeResults) && (
@@ -282,12 +347,15 @@ export default function TrackingTable({ data, selectedPais }) {
 
                 {/* Per-row scrap button */}
                 <button
-                  onClick={beginScrap}
-                  disabled={scraping}
+                  onClick={() => beginScrapSingle(item)}
+                  disabled={scraping || singleScraping !== null}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors shrink-0"
                   title="Verificar este SKU en el sitio web"
                 >
-                  <RefreshCw size={10} className={scraping ? 'animate-spin' : ''} />
+                  <RefreshCw
+                    size={10}
+                    className={singleScraping === (item.sku || item.id) ? 'animate-spin' : ''}
+                  />
                   Sync Web
                 </button>
               </div>
