@@ -1,1 +1,2198 @@
-{}
+{
+  "21ALAO102": {
+    "url": "https://www.lentesplus.com/co/producto/air-optix-colors-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alao102-nueva-imagen.jpg",
+    "slug": "air-optix-colors-formulados",
+    "producto": "AIR OPTIX Colors Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALAO106": {
+    "url": "https://www.lentesplus.com/co/producto/air-optix-colors-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_neutros_5_1.png",
+    "slug": "air-optix-colors-neutros",
+    "producto": "AIR OPTIX Colors Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALAO107": {
+    "url": "https://www.lentesplus.com/co/producto/air-optix-aqua",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alao107-nueva-imagen.jpg",
+    "slug": "air-optix-aqua",
+    "producto": "AIR OPTIX AQUA",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALAO121": {
+    "url": "https://www.lentesplus.com/co/producto/air-optix-plus-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alao121-nueva-imagen.jpg",
+    "slug": "air-optix-plus-hydraglyde",
+    "producto": "AIR OPTIX Plus HydraGlyde",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALDL101": {
+    "url": "https://www.lentesplus.com/co/producto/dailies-aqua-comfort-plus",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21aldl101-nueva-imagen.jpg",
+    "slug": "dailies-aquacomfort-plus-x30",
+    "producto": "Dailies AquaComfort Plus x30",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALDL102": {
+    "url": "https://www.lentesplus.com/co/producto/dailies-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21aldl102-nueva-imagen.jpg",
+    "slug": "dailies-aquacomfort-plus-multifocal",
+    "producto": "Dailies AquaComfort Plus Multifocal",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALDL103": {
+    "url": "https://www.lentesplus.com/co/producto/dailies-torico",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21aldl103-nueva-imagen.jpg",
+    "slug": "dailies-aquacomfort-plus-toric",
+    "producto": "Dailies AquaComfort Plus Toric",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALDL107": {
+    "url": "https://www.lentesplus.com/co/producto/dailies-aqua-comfort-plus-x10",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21aldl107_2.png",
+    "slug": "dailies-aquacomfort-plus-x10",
+    "producto": "Dailies AquaComfort Plus x10",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALFL101": {
+    "url": "https://www.lentesplus.com/co/producto/freshlook-colorblends-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alfl101_3_1.png",
+    "slug": "freshlook-colorblends-formulados",
+    "producto": "Freshlook Colorblends Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALFL102": {
+    "url": "https://www.lentesplus.com/co/producto/freshlook-colorblends-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alfl102_3.png",
+    "slug": "freshlook-colorblends-neutros",
+    "producto": "Freshlook Colorblends Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21ALPN101": {
+    "url": "https://www.lentesplus.com/co/producto/lentes-de-contacto-precision-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21alpn101-nueva-imagen.jpg",
+    "slug": "precision-1",
+    "producto": "Precision 1",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLBT101": {
+    "url": "https://www.lentesplus.com/co/producto/biotrueroneday",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/e/lentes_biotrue_oneday.jpg",
+    "slug": "lentes-biotrueoneday",
+    "producto": "Lentes BioTrue®ONEday",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLLR101": {
+    "url": "https://www.lentesplus.com/co/producto/lunare-graduados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_azucaro_plana_1.jpg",
+    "slug": "lunare-graduados",
+    "producto": "Lunare Graduados",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLLR102": {
+    "url": "https://www.lentesplus.com/co/producto/lunare-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_azucaro_plana_1_1.jpg",
+    "slug": "lunare-neutros",
+    "producto": "Lunare Neutros",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLPV101": {
+    "url": "https://www.lentesplus.com/co/producto/purevision-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21blpv101_3.png",
+    "slug": "purevision-2",
+    "producto": "PureVision 2",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLPV102": {
+    "url": "https://www.lentesplus.com/co/producto/purevision-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21blpv102_3.png",
+    "slug": "purevision-2-presbicia",
+    "producto": "PureVision 2 Presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLPV103": {
+    "url": "https://www.lentesplus.com/co/producto/purevision-2-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21blpv103_3.png",
+    "slug": "purevision-2-para-astigmatismo",
+    "producto": "PureVision 2 para Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLSL103": {
+    "url": "https://www.lentesplus.com/co/producto/soflens-torico",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21blsl103_1_1.png",
+    "slug": "soflens-toric",
+    "producto": "SofLens Toric",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLSL104": {
+    "url": "https://www.lentesplus.com/co/producto/soflens-59",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_59_99_1_1.jpg",
+    "slug": "soflens-59",
+    "producto": "SofLens 59",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLSL109": {
+    "url": "https://www.lentesplus.com/co/producto/soflens-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_multifocal_zoom_1.png",
+    "slug": "soflens-multifocal",
+    "producto": "SofLens Multifocal",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLUT101": {
+    "url": "https://www.lentesplus.com/co/producto/ultra",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_3_2_1.png",
+    "slug": "ultra",
+    "producto": "ULTRA",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLUT102": {
+    "url": "https://www.lentesplus.com/co/producto/ultra-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_astigmatismo_1_2_2.png",
+    "slug": "ultra-astigmatismo",
+    "producto": "Ultra Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21BLUT103": {
+    "url": "https://www.lentesplus.com/co/producto/ultra-presbicia",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_presbicia_2_2.png",
+    "slug": "ultra-presbicia",
+    "producto": "Ultra Presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CMCY101": {
+    "url": "https://www.lentesplus.com/co/producto/lentes-contacto-crazy-natural",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/r/croma_lentes_colombia_1__1.jpg",
+    "slug": "crazy-natural-series",
+    "producto": "Crazy Natural Series",
+    "fabricante": "Croma",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CMJN101": {
+    "url": "https://www.lentesplus.com/co/producto/lentes-contacto-crazy-jaloguin",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/r/crazy_jaloguin_f.jpg",
+    "slug": "crazy-jaloguin",
+    "producto": "Crazy Jaloguin",
+    "fabricante": "Croma",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVAV105": {
+    "url": "https://www.lentesplus.com/co/producto/avaira-vitality",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21cvav105_3.png",
+    "slug": "avaira-vitality",
+    "producto": "Avaira Vitality",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVAV106": {
+    "url": "https://www.lentesplus.com/co/producto/avaira-vitality-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/v/avaira_vitality_toric_cooper.jpg",
+    "slug": "avaira-vitality-toric",
+    "producto": "Avaira Vitality Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVBF103": {
+    "url": "https://www.lentesplus.com/co/producto/biofinity-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21cvbf103_4.png",
+    "slug": "biofinity-multifocal",
+    "producto": "Biofinity Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVBF104": {
+    "url": "https://www.lentesplus.com/co/producto/biofinity-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21cvbf104_3.png",
+    "slug": "biofinity-toric",
+    "producto": "Biofinity Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVBF105": {
+    "url": "https://www.lentesplus.com/co/producto/biofinity",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21cvbf105_3.png",
+    "slug": "biofinity",
+    "producto": "Biofinity",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVBF107": {
+    "url": "https://www.lentesplus.com/co/producto/biofinity-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_5_2_1.png",
+    "slug": "biofinity-xr",
+    "producto": "Biofinity XR",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVBF110": {
+    "url": "https://www.lentesplus.com/co/producto/biofinity-energys",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/e/lentes-gamer-biofinity.jpg",
+    "slug": "biofinity-energys",
+    "producto": "Biofinity Energys",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVCL101": {
+    "url": "https://www.lentesplus.com/co/producto/clariti-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_1_3_2.png",
+    "slug": "clariti-1-day",
+    "producto": "Clariti 1 Day",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVCL102": {
+    "url": "https://www.lentesplus.com/co/producto/clariti-1-day-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_toric_3_1_2.png",
+    "slug": "clariti-1-day-toric",
+    "producto": "Clariti 1 Day Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21CVCL103": {
+    "url": "https://www.lentesplus.com/co/producto/clariti-1-day-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21cvcl103_1.png",
+    "slug": "clariti-1-day-multifocal",
+    "producto": "Clariti 1 Day Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC119": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-oasys-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac119_4.png",
+    "slug": "acuvue-oasys-para-astigmatismo-con-hydraclear-plus",
+    "producto": "Acuvue Oasys para Astigmatismo con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC120": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-oasys",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac120_4.png",
+    "slug": "acuvue-oasys-con-hydraclear-plus",
+    "producto": "Acuvue Oasys con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC121": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac121_3.png",
+    "slug": "acuvue-2",
+    "producto": "Acuvue 2",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC122": {
+    "url": "https://www.lentesplus.com/co/producto/1-day-acuvue-moist",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac122_4.png",
+    "slug": "1-day-acuvue-moist-con-lacreon",
+    "producto": "1-Day Acuvue Moist con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC123": {
+    "url": "https://www.lentesplus.com/co/producto/1-day-acuvue-moist-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac123_3.png",
+    "slug": "1-day-acuvue-moist-para-astigmatismo-con-lacreon",
+    "producto": "1-Day Acuvue Moist para Astigmatismo con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC124": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-vita",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_col_sin_sello_1.png",
+    "slug": "acuvue-vita",
+    "producto": "Acuvue Vita",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC125": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-vita-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_para_astigmatismo.jpg",
+    "slug": "acuvue-vita-para-astigmatismo",
+    "producto": "Acuvue Vita para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "21JJAC126": {
+    "url": "https://www.lentesplus.com/co/producto/acuvue-oasys-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac126_2.jpg",
+    "slug": "acuvue-oasys-multifocal",
+    "producto": "Acuvue ® Oasys Multifocal",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23BLBT103": {
+    "url": "https://www.lentesplus.com/co/producto/biotrue-x-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_300ml_3.png",
+    "slug": "biotrue-300ml",
+    "producto": "Biotrue 300ML",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23BLRE105": {
+    "url": "https://www.lentesplus.com/co/producto/renu-fresh-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_fresh_355ml_3_1.jpg",
+    "slug": "renu-fresh-355ml",
+    "producto": "Renu Fresh 355ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23BLRE106": {
+    "url": "https://www.lentesplus.com/co/producto/renu-fresh-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_fresh_120ml_1_1.png",
+    "slug": "renu-fresh-120ml",
+    "producto": "Renu Fresh 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23IBLS101": {
+    "url": "https://www.lentesplus.com/co/producto/gotas-oftamicas-labsoft-x15ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/a/labsoft_15ml_1.png",
+    "slug": "labsoft-15ml",
+    "producto": "Labsoft 15ml",
+    "fabricante": "Ilab",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23OHMS101": {
+    "url": "https://www.lentesplus.com/co/producto/solucion-multisoluter-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soluci_n_multiproposito_multisoluter_120ml_col_1.jpg",
+    "slug": "solucion-para-lentes-multisoluter-x-120ml",
+    "producto": "Solución para lentes Multisoluter x 120ml",
+    "fabricante": "",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23OHMS102": {
+    "url": "https://www.lentesplus.com/co/producto/solucion-multisoluter-50ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soluci_n_multiproposito_multisoluter_50ml_1.jpg",
+    "slug": "solucion-para-lentes-multisoluter-x-50-ml",
+    "producto": "Solución para lentes Multisoluter x 50 ml",
+    "fabricante": "Opharm",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23OPFG103": {
+    "url": "https://www.lentesplus.com/co/producto/freegen-gel-solucion-oftalmica-15ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/f/r/freegen_gel_15ml_2.png",
+    "slug": "freegen-gel-15ml",
+    "producto": "Freegen Gel 15ml",
+    "fabricante": "Optha",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TAYA101": {
+    "url": "https://www.lentesplus.com/co/producto/hyabak-gotas-lubricantes",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/h/y/hyabak_10ml_1.png",
+    "slug": "hyabak-10ml",
+    "producto": "Hyabak 10ml",
+    "fabricante": "Thea",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TQCB102": {
+    "url": "https://www.lentesplus.com/co/producto/carmelub-tears-15-ml-2-x-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/3/23tqcb102_-_1.jpg",
+    "slug": "carmelub-tears-15-ml-2-x-1",
+    "producto": "Carmelub Tears 15 ml 2 x 1",
+    "fabricante": "Tecnoquimicas",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TQMU104": {
+    "url": "https://www.lentesplus.com/co/producto/pack-multi-solution-oxi-360-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/3/23tqmu104_abr2025.jpg",
+    "slug": "pack-multisol-oxi-360-60ml-estuche",
+    "producto": "Pack multisol Oxi 360 + 60ml + estuche",
+    "fabricante": "Tecnoquimicas",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TQMU107": {
+    "url": "https://www.lentesplus.com/co/producto/multi-solution-plus-360-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/3/23tqmu107.jpg",
+    "slug": "pack-multi-plus-360ml-60ml-estuche",
+    "producto": "Pack Multi Plus 360ml + 60ml + estuche",
+    "fabricante": "Tecnoquimicas",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TQMU109": {
+    "url": "https://www.lentesplus.com/co/producto/multi-solution-1-120-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/m/u/multi_solution_1_120_ml_5.jpg",
+    "slug": "multi-solution-1-120-ml-estuche",
+    "producto": "Multi Solution 1 120 ml + estuche",
+    "fabricante": "Tecnoquimicas",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "23TQMU110": {
+    "url": "https://www.lentesplus.com/co/producto/multi-solution-1-60-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/m/u/multi_solution_1_60_ml_1.jpg",
+    "slug": "multi-solution-1-60-ml",
+    "producto": "Multi Solution 1 60 ml",
+    "fabricante": "Tecnoquimicas",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALAO104": {
+    "url": "https://www.lentesplus.com/cl/producto/air-optix-colors-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_formulados_5_1.png",
+    "slug": "air-optix-colors-formulados",
+    "producto": "AIR OPTIX Colors Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALAO108": {
+    "url": "https://www.lentesplus.com/cl/producto/air-optix-colors-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_neutros_6_1.png",
+    "slug": "air-optix-colors-neutros",
+    "producto": "AIR OPTIX Colors Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALAO121": {
+    "url": "https://www.lentesplus.com/cl/producto/air-optix-plus-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31alao121-25ep2025.jpg",
+    "slug": "air-optix-plus-hydraglyde",
+    "producto": "AIR OPTIX Plus HydraGlyde",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALAO122": {
+    "url": "https://www.lentesplus.com/cl/producto/air-optix-astigmatismo-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31alao122-25ep2025.jpg",
+    "slug": "air-optix-plus-hydraglyde-astigmatismo",
+    "producto": "AIR OPTIX Plus HydraGlyde Astigmatismo",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALAO123": {
+    "url": "https://www.lentesplus.com/cl/producto/air-optix-multifocal-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31alao123-25ep2025.jpg",
+    "slug": "air-optix-plus-hydraglyde-multifocal",
+    "producto": "AIR OPTIX Plus HydraGlyde Multifocal",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALPN101": {
+    "url": "https://www.lentesplus.com/cl/producto/precision-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/e/lentes-de-contacto-precision-1-vista-frontal_1.png",
+    "slug": "precision-1",
+    "producto": "Precision 1",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31ALPN102": {
+    "url": "https://www.lentesplus.com/cl/producto/precision-1-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31alpn102.jpg",
+    "slug": "precision-1-para-astigmatismo",
+    "producto": "Precision 1 para Astigmatismo",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLLR102": {
+    "url": "https://www.lentesplus.com/cl/producto/lunare-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_neutros_1_1.png",
+    "slug": "lunare-neutros",
+    "producto": "Lunare Neutros",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLPV105": {
+    "url": "https://www.lentesplus.com/cl/producto/purevision-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/u/purevision_2_1_5_1.png",
+    "slug": "purevision-2",
+    "producto": "PureVision 2",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLPV106": {
+    "url": "https://www.lentesplus.com/cl/producto/purevision-2-presbicia",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/u/purevision_presbicia_1.png",
+    "slug": "purevision-2-presbicia",
+    "producto": "PureVision 2 Presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLSL105": {
+    "url": "https://www.lentesplus.com/cl/producto/soflens-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_astigmatismo_1_3.png",
+    "slug": "soflens-toric",
+    "producto": "SofLens Toric",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLSL106": {
+    "url": "https://www.lentesplus.com/cl/producto/soflens-59",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_59_7_1.png",
+    "slug": "soflens-59",
+    "producto": "SofLens 59",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLUT101": {
+    "url": "https://www.lentesplus.com/cl/producto/ultra",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_4_2_1.jpg",
+    "slug": "ultra",
+    "producto": "Ultra",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLUT102": {
+    "url": "https://www.lentesplus.com/cl/producto/ultra-astigmatismo-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_astigamtismo_1_1_1.png",
+    "slug": "ultra-para-astigmatismo",
+    "producto": "Ultra para astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31BLUT103": {
+    "url": "https://www.lentesplus.com/cl/producto/ultra-presbicia-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_presbicia_2_1_1.png",
+    "slug": "lentes-ultra-para-presbicia",
+    "producto": "Lentes Ultra para presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF103": {
+    "url": "https://www.lentesplus.com/cl/producto/biofinity-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_toric_6_1.png",
+    "slug": "biofinity-toric",
+    "producto": "Biofinity Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF104": {
+    "url": "https://www.lentesplus.com/cl/producto/biofinity",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_3_3.jpg",
+    "slug": "biofinity",
+    "producto": "Biofinity",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF108": {
+    "url": "https://www.lentesplus.com/cl/producto/biofinity-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_3_1.png",
+    "slug": "biofinity-xr",
+    "producto": "Biofinity XR",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF109": {
+    "url": "https://www.lentesplus.com/cl/producto/biofinity-xr-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_toric_6_1.png",
+    "slug": "biofinity-xr-toric",
+    "producto": "Biofinity XR Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF110": {
+    "url": "https://www.lentesplus.com/cl/producto/biofinity-energys",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_energys_1.png",
+    "slug": "biofinity-energys",
+    "producto": "Biofinity Energys",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVBF111": {
+    "url": "https://www.lentesplus.com/cl/producto/lentes-de-contacto-biofinity-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_multifocal_4_1_1.png",
+    "slug": "biofinity-multifocal",
+    "producto": "Biofinity Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVCL101": {
+    "url": "https://www.lentesplus.com/cl/producto/clariti-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_2_2_1.jpg",
+    "slug": "clariti-1-day",
+    "producto": "Clariti 1 Day",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVCL102": {
+    "url": "https://www.lentesplus.com/cl/producto/clariti-1-day-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_toric_1.png",
+    "slug": "clariti-1-day-toric",
+    "producto": "Clariti 1 Day Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVCL103": {
+    "url": "https://www.lentesplus.com/cl/producto/clariti-1-day-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_multifocal_1.png",
+    "slug": "clariti-1-day-multifocal",
+    "producto": "Clariti 1 Day Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVMY101": {
+    "url": "https://www.lentesplus.com/cl/producto/my-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/m/y/myday-1-27ago2025.jpg",
+    "slug": "my-day-90-lentes",
+    "producto": "My Day (90 lentes)",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVSE101": {
+    "url": "https://www.lentesplus.com/cl/producto/soleil",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soleil-1-28ago2025.jpg",
+    "slug": "soleil",
+    "producto": "Soleil",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31CVSE102": {
+    "url": "https://www.lentesplus.com/cl/producto/soleil-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soleil_toric-1-28ago2025.jpg",
+    "slug": "soleil-toric",
+    "producto": "Soleil Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC117": {
+    "url": "https://www.lentesplus.com/cl/producto/1-day-acuvue-moist-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_moist_multifocal_1.png",
+    "slug": "1-day-acuvue-moist-multifocal",
+    "producto": "1-Day Acuvue® Moist® Multifocal",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC119": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_hydraclear_astigmatismo_2.png",
+    "slug": "acuvue-oasys-para-astigmatismo-con-hydraclear-plus",
+    "producto": "Acuvue Oasys para Astigmatismo con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC120": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_hydraclear_plus_2_1.png",
+    "slug": "acuvue-oasys-con-hydraclear-plus",
+    "producto": "Acuvue® Oasys® con HydraClear® Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC122": {
+    "url": "https://www.lentesplus.com/cl/producto/1-day-acuvue-moist",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/j/j/jjac122_4.jpg",
+    "slug": "1-day-acuvue-moist-con-lacreon",
+    "producto": "1-Day Acuvue® Moist con LACREON™",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC123": {
+    "url": "https://www.lentesplus.com/cl/producto/1-day-acuvue-moist-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/1/-/1-day_acuvue_moist_para_astigmatismo_con_lacreon_31jjac123.jpg",
+    "slug": "1-day-acuvue-moist-para-astigmatismo-con-lacreon",
+    "producto": "1-Day Acuvue® Moist® para Astigmatismo con LACREON™",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC124": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-vita",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_col_sin_sello_1.jpg",
+    "slug": "acuvue-vita",
+    "producto": "Acuvue Vita",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC125": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-vita-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_para_astigmatismo_31jjac125.jpg",
+    "slug": "acuvue-vita-para-astigmatismo",
+    "producto": "Acuvue Vita para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC127": {
+    "url": "https://www.lentesplus.com/cl/producto/lentes-contacto-acuvue-oasys-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasys_multifocal_replacement_1_1.jpg",
+    "slug": "acuvue-oasys-multifocal",
+    "producto": "Acuvue Oasys Multifocal",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC132": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-with-hydraluxe-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_hydraluxe_1_1.jpg",
+    "slug": "acuvue-oasys-1-day-con-hydraluxe",
+    "producto": "Acuvue Oasys® 1-Day con HydraLuxe™",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC133": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-1-day-with-hydraluxe-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasys_1_day_with_hydraluxe_para_astigmatismo_31jjac133.jpg",
+    "slug": "acuvue-oasys-1-day-with-hydraluxe-para-astigmatismo",
+    "producto": "Acuvue Oasys 1 Day with Hydraluxe para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC134": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-max-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31jjac134-1-5feb2025.jpg",
+    "slug": "acuvue-oasys-max-1-day",
+    "producto": "Acuvue Oasys Max 1-Day",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC135": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-max-1-day-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31jjac135-1-5feb2025.jpg",
+    "slug": "acuvue-oasys-max-1-day-multifocal",
+    "producto": "Acuvue Oasys Max 1-Day Multifocal",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "31JJAC136": {
+    "url": "https://www.lentesplus.com/cl/producto/acuvue-oasys-bandage",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/1/31jjac136-1.jpg",
+    "slug": "acuvue-oasys-bandage",
+    "producto": "Acuvue Oasys Bandage",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALOF101": {
+    "url": "https://www.lentesplus.com/cl/producto/opti-free-puremoist-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/solucion_optifree_pure_moist_120ml_1_1.jpg",
+    "slug": "opti-free-puremoist-120ml",
+    "producto": "Opti-Free Puremoist 120ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALOF102": {
+    "url": "https://www.lentesplus.com/cl/producto/opti-free-puremoist-rewetting-drops-10ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33alof102.jpg",
+    "slug": "opti-free-puremoist-rewetting-drops-10ml",
+    "producto": "Opti-Free Puremoist Rewetting Drops 10ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALOF103": {
+    "url": "https://www.lentesplus.com/cl/producto/opti-free-express-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/optifree_express_120ml_3.png",
+    "slug": "opti-free-express-120ml",
+    "producto": "Opti-Free Express 120ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALOF104": {
+    "url": "https://www.lentesplus.com/cl/producto/opti-free-express-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33alof104-25ep2025.jpg",
+    "slug": "opti-free-express-355ml",
+    "producto": "Opti-Free Express 355ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALOF105": {
+    "url": "https://www.lentesplus.com/cl/producto/opti-free-pure-moist-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33alof105-25ep2025.jpg",
+    "slug": "opti-free-puremoist-300ml",
+    "producto": "Opti-Free Puremoist 300ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33ALSY105": {
+    "url": "https://www.lentesplus.com/cl/producto/gotas-systane-ultra",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/y/systane_ultra_cl_28jul2025.jpg",
+    "slug": "systane-ultra-10-ml",
+    "producto": "Systane Ultra 10 mL",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLBT101": {
+    "url": "https://www.lentesplus.com/cl/producto/biotrue-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_120ml_1_2.png",
+    "slug": "biotrue-120ml",
+    "producto": "BioTrue 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLBT102": {
+    "url": "https://www.lentesplus.com/cl/producto/biotrue-60ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue60ml_1.png",
+    "slug": "biotrue-60ml",
+    "producto": "BioTrue 60ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLBT103": {
+    "url": "https://www.lentesplus.com/cl/producto/biotrue-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue300ml_1.png",
+    "slug": "biotrue-300ml",
+    "producto": "BioTrue 300ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLRE105": {
+    "url": "https://www.lentesplus.com/cl/producto/renu-fresh-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33blre105.jpg",
+    "slug": "renu-fresh-120ml",
+    "producto": "Renu Fresh 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLRE106": {
+    "url": "https://www.lentesplus.com/cl/producto/renu-fresh-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33blre106.jpg",
+    "slug": "renu-fresh-355ml",
+    "producto": "Renu Fresh 355ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33BLRE107": {
+    "url": "https://www.lentesplus.com/cl/producto/renu-fresh-500ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_fresh_500ml_1_1.png",
+    "slug": "renu-fresh-500ml",
+    "producto": "Renu Fresh 500ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33CBAO101": {
+    "url": "https://www.lentesplus.com/cl/producto/aosept-plus-360ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33cbao101-25ep2025.jpg",
+    "slug": "aosept-plus-hydraglyde-360ml",
+    "producto": "Aosept Plus Hydraglyde 360ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33SCRY104": {
+    "url": "https://www.lentesplus.com/cl/producto/solucion-multiproposito-realeasy-150-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/3/3/33scry101.jpg",
+    "slug": "releasy-150ml",
+    "producto": "Releasy 150ml",
+    "fabricante": "Schalcon",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33SOHU101": {
+    "url": "https://www.lentesplus.com/cl/producto/humylub-ofteno-pf-10ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/h/u/humylub_ofteno_pf_10ml_1.png",
+    "slug": "humylub-ofteno-pf-10ml",
+    "producto": "Humylub Ofteno PF 10ml",
+    "fabricante": "Sophia",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "33SOLC101": {
+    "url": "https://www.lentesplus.com/cl/producto/lagricel-ofteno-pf-10ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/a/lagricel_ofteno_10ml_1.png",
+    "slug": "lagricel-ofteno-pf-10ml",
+    "producto": "Lagricel Ofteno PF 10ml",
+    "fabricante": "Sophia",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO103": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-colors-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_formulados_mex.jpg",
+    "slug": "air-optix-colors-formulados",
+    "producto": "AIR OPTIX Colors Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO106": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-night-day-aqua",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/airoptix_night_day_2_1.jpg",
+    "slug": "air-optix-aqua-night-day",
+    "producto": "AIR OPTIX AQUA Night & Day",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO107": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-colors-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_neutros_8_1.png",
+    "slug": "air-optix-colors-neutros",
+    "producto": "AIR OPTIX Colors Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO110": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-plus-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/l/alao121_3_1.jpg",
+    "slug": "air-optix-plus-hydraglyde",
+    "producto": "AIR OPTIX Plus HydraGlyde",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO122": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-plus-hydraglyde-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_astigmatismo_hydraglyde_mx_1.jpg",
+    "slug": "air-optix-plus-hydraglyde-astigmatismo",
+    "producto": "AIR OPTIX Plus HydraGlyde Astigmatismo",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALAO123": {
+    "url": "https://www.lentesplus.com/mx/producto/air-optix-plus-hydraglyde-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_multifocal_hydraglyde_4_1.png",
+    "slug": "air-optix-plus-hydraglyde-multifocal",
+    "producto": "AIR OPTIX Plus HydraGlyde Multifocal",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALDL101": {
+    "url": "https://www.lentesplus.com/mx/producto/dailies-aquacomfort-plus",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/d/a/dailies_aquacomfort_plus_1.png",
+    "slug": "dailies-aquacomfort-plus",
+    "producto": "Dailies AquaComfort Plus",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALDL105": {
+    "url": "https://www.lentesplus.com/mx/producto/dailies-total-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/d/a/dailies_total_3.png",
+    "slug": "dailies-total-1",
+    "producto": "Dailies Total 1",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALFL103": {
+    "url": "https://www.lentesplus.com/mx/producto/freshlook-colorblends-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/1/41alfl103_-_3_2.jpg",
+    "slug": "freshlook-colorblends-formulados",
+    "producto": "Freshlook Colorblends Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41ALFL104": {
+    "url": "https://www.lentesplus.com/mx/producto/freshlook-colorblends-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/f/r/freshlook_colorblend_neutros_1.jpg",
+    "slug": "freshlook-colorblends-neutros",
+    "producto": "Freshlook Colorblends Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLBT101": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrueroneday",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_one_day_lentes_1_1.png",
+    "slug": "biotrueoneday",
+    "producto": "BioTrue®ONEday",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLBT102": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrue-oneday-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/1/41blbt102.jpg",
+    "slug": "biotrueoneday-astigmatismo",
+    "producto": "Biotrue®ONEday Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLLR101": {
+    "url": "https://www.lentesplus.com/mx/producto/lunare-graduados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_verde_graduada_1_1.png",
+    "slug": "lunare-graduados",
+    "producto": "Lunare Graduados",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLLR102": {
+    "url": "https://www.lentesplus.com/mx/producto/lunare-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_azucaro_plana_1.png",
+    "slug": "lunare-neutros",
+    "producto": "Lunare Neutros",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLPV103": {
+    "url": "https://www.lentesplus.com/mx/producto/purevision-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/u/purevision2_6_1.jpg",
+    "slug": "purevision-2",
+    "producto": "PureVision 2",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLPV104": {
+    "url": "https://www.lentesplus.com/mx/producto/purevision-2-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/u/purevision2_astigmatismo_4_1.jpg",
+    "slug": "purevision-2-para-astigmatismo",
+    "producto": "PureVision 2 para Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLSL103": {
+    "url": "https://www.lentesplus.com/mx/producto/soflens-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/1/41blsl103_-_1_1.jpg",
+    "slug": "soflens-toric",
+    "producto": "SofLens Toric",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLSL104": {
+    "url": "https://www.lentesplus.com/mx/producto/soflens-59",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_59_99_1_2.jpg",
+    "slug": "soflens-59",
+    "producto": "SofLens 59",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLSL106": {
+    "url": "https://www.lentesplus.com/mx/producto/soflens-starcolors-ii-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_starcolors_ii_neutro_1.png",
+    "slug": "soflens-starcolors-ii-neutros",
+    "producto": "SofLens StarColors II Neutros",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLUT102": {
+    "url": "https://www.lentesplus.com/mx/producto/ultra",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_4_2.jpg",
+    "slug": "ultra",
+    "producto": "ULTRA",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLUT104": {
+    "url": "https://www.lentesplus.com/mx/producto/ultra-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_astigmatismo_2_1.jpg",
+    "slug": "ultra-astigmatismo",
+    "producto": "Ultra Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41BLUT105": {
+    "url": "https://www.lentesplus.com/mx/producto/ultra-presbicia",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_presbicia_1_4.png",
+    "slug": "ultra-presbicia",
+    "producto": "Ultra Presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVAV105": {
+    "url": "https://www.lentesplus.com/mx/producto/avaira-vitality-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/v/avaira_vitality_4.png",
+    "slug": "avaira-vitality",
+    "producto": "Avaira Vitality",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVAV106": {
+    "url": "https://www.lentesplus.com/mx/producto/avaira-vitality-toric-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/v/avaira_vitality_toric_cooper_4.jpg",
+    "slug": "avaira-vitality-toric",
+    "producto": "Avaira Vitality Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBF103": {
+    "url": "https://www.lentesplus.com/mx/producto/biofinity-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_5_2.png",
+    "slug": "biofinity-xr",
+    "producto": "Biofinity XR",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBF104": {
+    "url": "https://www.lentesplus.com/mx/producto/biofinity-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_toric_8_1.png",
+    "slug": "biofinity-toric",
+    "producto": "Biofinity Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBF105": {
+    "url": "https://www.lentesplus.com/mx/producto/biofinity",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_3_2_1.jpg",
+    "slug": "biofinity",
+    "producto": "Biofinity",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBF109": {
+    "url": "https://www.lentesplus.com/mx/producto/biofinity-xr-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_toric_8_1.png",
+    "slug": "biofinity-xr-toric",
+    "producto": "Biofinity XR Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBF110": {
+    "url": "https://www.lentesplus.com/mx/producto/biofinity-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_multifocal_1_1_2.png",
+    "slug": "biofinity-multifocal",
+    "producto": "Biofinity Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBM101": {
+    "url": "https://www.lentesplus.com/mx/producto/biomedics-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biomedics_toric_3_1.png",
+    "slug": "biomedics-toric",
+    "producto": "Biomedics Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBM102": {
+    "url": "https://www.lentesplus.com/mx/producto/biomedics-55-evolution-asfericos",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biomedics_55_2_1.png",
+    "slug": "biomedics-55-evolution-asfericos",
+    "producto": "Biomedics 55 Evolution (Asféricos)",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVBM105": {
+    "url": "https://www.lentesplus.com/mx/producto/biomedics-now",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biomedics_now_1.jpg",
+    "slug": "biomedics-now",
+    "producto": "Biomedics Now",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVCL101": {
+    "url": "https://www.lentesplus.com/mx/producto/clariti-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_2_1_1_1.png",
+    "slug": "clariti-1-day",
+    "producto": "Clariti 1 Day",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVCL102": {
+    "url": "https://www.lentesplus.com/mx/producto/clariti-1-day-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_toric_5_5.png",
+    "slug": "clariti-1-day-toric",
+    "producto": "Clariti 1 Day Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVCL103": {
+    "url": "https://www.lentesplus.com/mx/producto/clariti-1-day-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_multifocal_1_2_2.png",
+    "slug": "clariti-1-day-multifocal",
+    "producto": "Clariti 1 Day Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41CVMY101": {
+    "url": "https://www.lentesplus.com/mx/producto/my-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/m/y/my-day-mx-3.png",
+    "slug": "my-day",
+    "producto": "My Day",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC119": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvue-oasys-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_astigmatismo_1_1.jpg",
+    "slug": "acuvue-oasys-para-astigmatismo-con-hydraclear-plus",
+    "producto": "Acuvue Oasys para Astigmatismo con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC120": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvue-oasys",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac120_2_1_1.jpg",
+    "slug": "acuvue-oasys-con-hydraclear-plus",
+    "producto": "Acuvue Oasys con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC121": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvuer-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue2_1_2.png",
+    "slug": "acuvue-2",
+    "producto": "Acuvue 2",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC122": {
+    "url": "https://www.lentesplus.com/mx/producto/1-day-acuvuer-moist-con-lacreontm",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/j/j/jjac122_4_1.jpg",
+    "slug": "1-day-acuvue-moist-con-lacreon",
+    "producto": "1-Day Acuvue Moist con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC123": {
+    "url": "https://www.lentesplus.com/mx/producto/1-day-acuvuer-moist-para-astigmatismo-con-lacreont",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/2/1/21jjac123_3_1.jpg",
+    "slug": "1-day-acuvue-moist-para-astigmatismo-con-lacreon",
+    "producto": "1-Day Acuvue Moist para Astigmatismo con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC124": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvue-vita",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_col_sin_sello_1_1.jpg",
+    "slug": "acuvue-vita",
+    "producto": "Acuvue Vita",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC125": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvue-vita-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_astigmatismo_arg_1_1.jpg",
+    "slug": "acuvue-vita-para-astigmatismo",
+    "producto": "Acuvue Vita para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "41JJAC131": {
+    "url": "https://www.lentesplus.com/mx/producto/acuvue-oasysr-1-day-con-hydraluxetm",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_hydraluxe_1_1.png",
+    "slug": "acuvue-oasys-1-day-con-hydraluxe",
+    "producto": "Acuvue Oasys 1-Day con HydraLuxe",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43ALOF104": {
+    "url": "https://www.lentesplus.com/mx/producto/opti-free-puremoist-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/optifree_puremoist_300ml_3_1.png",
+    "slug": "opti-free-puremoist-300ml",
+    "producto": "Opti-Free Puremoist 300ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43ALOF109": {
+    "url": "https://www.lentesplus.com/mx/producto/opti-free-puremoist-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/optifree_puremoist_120ml_2.png",
+    "slug": "opti-free-puremoist-120ml",
+    "producto": "Opti-Free Puremoist 120ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43ALOF110": {
+    "url": "https://www.lentesplus.com/mx/producto/opti-free-puremoist-90ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/opti-freee_puremoist_90ml_43alof110.jpg",
+    "slug": "opti-free-puremoist-90ml",
+    "producto": "Opti-Free Puremoist 90ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43ALSY105": {
+    "url": "https://www.lentesplus.com/mx/producto/systane-ultra-10-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/y/systane_ultra_10_ml_1.jpg",
+    "slug": "systane-ultra-10-ml",
+    "producto": "Systane Ultra 10 mL",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZAL101": {
+    "url": "https://www.lentesplus.com/mx/producto/alvera-60-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azal101.jpg",
+    "slug": "alvera-60-ml",
+    "producto": "ALVERA 60 ML",
+    "fabricante": "",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZAL102": {
+    "url": "https://www.lentesplus.com/mx/producto/alvera-100-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azal102.jpg",
+    "slug": "alvera-100-ml",
+    "producto": "ALVERA 100 ML",
+    "fabricante": "",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZAL103": {
+    "url": "https://www.lentesplus.com/mx/producto/alvera-350-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azal103.jpg",
+    "slug": "alvera-350-ml",
+    "producto": "ALVERA 350 ML",
+    "fabricante": "",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZGP102": {
+    "url": "https://www.lentesplus.com/mx/producto/gp-multi-240-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azgp102.jpg",
+    "slug": "gp-multi-240-ml",
+    "producto": "GP MULTI 240 ML",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZGP103": {
+    "url": "https://www.lentesplus.com/mx/producto/gp-1-cleaner",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/g/p/gp_cleaner_30_ml_sello_3.png",
+    "slug": "gp-1-cleaner",
+    "producto": "GP 1 CLEANER",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZGP104": {
+    "url": "https://www.lentesplus.com/mx/producto/gp-2-conditioner",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/g/p/gp_conditioner_120_ml_sello_2.png",
+    "slug": "gp-2-conditioner",
+    "producto": "GP 2 Conditioner®",
+    "fabricante": "",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZLF101": {
+    "url": "https://www.lentesplus.com/mx/producto/lacrifresh-cleaning-15-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azlf101.jpg",
+    "slug": "lacrifresh-cleaning-15-ml",
+    "producto": "LACRIFRESH CLEANING 15 ML",
+    "fabricante": "",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZLF102": {
+    "url": "https://www.lentesplus.com/mx/producto/lacrifresh-moisture-15-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azlf102_1.jpg",
+    "slug": "lacrifresh-moisture-15-ml",
+    "producto": "LACRIFRESH MOISTURE 15 ML",
+    "fabricante": "",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZUS102": {
+    "url": "https://www.lentesplus.com/mx/producto/unica-sensitive-100-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azus102.jpg",
+    "slug": "unica-sensitive-100-ml",
+    "producto": "Unica Sensitive 100 ml",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43AZUS103": {
+    "url": "https://www.lentesplus.com/mx/producto/unica-sensitive-350-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43azus103.jpg",
+    "slug": "unica-sensitive-350-ml",
+    "producto": "UNICA SENSITIVE 350 ML",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLBT102": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrue-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/bitoque_300ml_1.png",
+    "slug": "biotrue-300ml",
+    "producto": "BioTrue 300ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLBT103": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrue-60ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_60ml_1_1_2.png",
+    "slug": "biotrue-60ml",
+    "producto": "BioTrue 60ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLBT104": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrue-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/bitoque_120ml_1.png",
+    "slug": "biotrue-120ml",
+    "producto": "BioTrue 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLBT105": {
+    "url": "https://www.lentesplus.com/mx/producto/biotrue-gotas-10-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/bitoque_gotas-1_oct2024.jpg",
+    "slug": "biotrue-10ml",
+    "producto": "BioTrue 10ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE102": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-fresh-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/4/3/43blre102.jpg",
+    "slug": "renu-fresh-120ml",
+    "producto": "Renu Fresh 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE103": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-fresh-60ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/reno_fresh_60ml_1.png",
+    "slug": "renu-fresh-60ml",
+    "producto": "Renu Fresh 60ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE104": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-fresh-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_fresh_355ml_3_1.png",
+    "slug": "renu-fresh-355ml",
+    "producto": "Renu Fresh 355ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE105": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-fresh-500ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/reno_fresh_500ml_1.png",
+    "slug": "renu-fresh-500ml",
+    "producto": "Renu Fresh 500ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE110": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-advance-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_advanced_355ml_nueva_imagen_2.jpg",
+    "slug": "renu-advanced-355ml",
+    "producto": "Renu Advanced 355ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE111": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-advance-60ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_advanced_kit_60ml_nueva_imagen_1.jpg",
+    "slug": "renu-advance-60ml",
+    "producto": "Renu Advance 60ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLRE112": {
+    "url": "https://www.lentesplus.com/mx/producto/renu-advanced-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_advanced_120ml_nueva_imagen_2.jpg",
+    "slug": "renu-advanced-120ml",
+    "producto": "Renu Advanced 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "43BLSS101": {
+    "url": "https://www.lentesplus.com/mx/producto/simplus-105ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/i/simples_105ml_1.png",
+    "slug": "simplus-105ml",
+    "producto": "Simplus 105ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALAO103": {
+    "url": "https://www.lentesplus.com/ar/producto/air-optix-colors-formulados",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_formulados_2.png",
+    "slug": "air-optix-colors-formulados",
+    "producto": "AIR OPTIX Colors Formulados",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALAO107": {
+    "url": "https://www.lentesplus.com/ar/producto/air-optix-colors-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_colors_neutros_7_1.png",
+    "slug": "air-optix-colors-neutros",
+    "producto": "AIR OPTIX Colors Neutros",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALAO119": {
+    "url": "https://www.lentesplus.com/ar/producto/air-optix-plus-hydraglyde",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_plus_hydraglyde_1_6_1.png",
+    "slug": "air-optix-plus-hydraglyde",
+    "producto": "AIR OPTIX Plus HydraGlyde",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALAO122": {
+    "url": "https://www.lentesplus.com/ar/producto/air-optix-plus-hydraglyde-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_plus_hydraglyde_astigmatismo_2_1.png",
+    "slug": "air-optix-plus-hydraglyde-astigmatismo",
+    "producto": "AIR OPTIX plus HydraGlyde Astigmatismo",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALAO123": {
+    "url": "https://www.lentesplus.com/ar/producto/air-optix-plus-hydraglyde-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/i/air_optix_plus_hydraglyde_multifocal_2.png",
+    "slug": "air-optix-plus-hydraglyde-multifocal",
+    "producto": "AIR OPTIX Plus HydraGlyde Multifocal",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALDL101": {
+    "url": "https://www.lentesplus.com/ar/producto/dailies-aquacomfort-plus-x30",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/d/a/dailies_aqua_comfort_1.png",
+    "slug": "dailies-aquacomfort-plus-x30",
+    "producto": "Dailies AquaComfort Plus x30",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51ALPN101": {
+    "url": "https://www.lentesplus.com/ar/producto/lentes-precision1-diarios",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/r/presicion1-ar-1.jpg",
+    "slug": "precision-1",
+    "producto": "Precision 1",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51AZOI101": {
+    "url": "https://www.lentesplus.com/ar/producto/lentes-de-contacto-optic",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/e/lentes_de_contacto_optic_-_1_1.png",
+    "slug": "optic-hd",
+    "producto": "Optic HD",
+    "fabricante": "Avizor",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51AZOI102": {
+    "url": "https://www.lentesplus.com/ar/producto/lentes-de-contacto-optic-hd-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/e/lentes_de_contacto_optic_-_1_1_1.png",
+    "slug": "optic-hd-xr",
+    "producto": "Optic HD XR",
+    "fabricante": "Avizor",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLBT101": {
+    "url": "https://www.lentesplus.com/ar/producto/biotrueroneday",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/1/51blbt101.jpg",
+    "slug": "biotrueoneday",
+    "producto": "BioTrue®ONEday",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLLR102": {
+    "url": "https://www.lentesplus.com/ar/producto/lunare-neutros",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/u/lunare_azul_plana_1_1.png",
+    "slug": "lunare-neutros",
+    "producto": "Lunare Neutros",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLSL104": {
+    "url": "https://www.lentesplus.com/ar/producto/soflens-59",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/s/o/soflens_59_99_1.jpg",
+    "slug": "soflens-59",
+    "producto": "SofLens 59",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLUT101": {
+    "url": "https://www.lentesplus.com/ar/producto/ultra",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_4_1.png",
+    "slug": "ultra",
+    "producto": "Ultra",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLUT102": {
+    "url": "https://www.lentesplus.com/ar/producto/ultra-presbicia",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_multifocal_2_1.png",
+    "slug": "ultra-presbicia",
+    "producto": "Ultra Presbicia",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLUT103": {
+    "url": "https://www.lentesplus.com/ar/producto/ultra-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/u/l/ultra_astigmatismo_2_1.png",
+    "slug": "ultra-astigmatismo",
+    "producto": "Ultra Astigmatismo",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51BLUT104": {
+    "url": "https://www.lentesplus.com/ar/producto/ultra-one-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/1/51blut104.jpg",
+    "slug": "ultra-one-day",
+    "producto": "Ultra ONE Day",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVAV105": {
+    "url": "https://www.lentesplus.com/ar/producto/avaira-vitality-1",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/v/avaira_vitality_3.png",
+    "slug": "avaira-vitality",
+    "producto": "Avaira Vitality",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBF103": {
+    "url": "https://www.lentesplus.com/ar/producto/biofinity-torico-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_toric_7_1.png",
+    "slug": "biofinity-xr-toric",
+    "producto": "Biofinity XR Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBF104": {
+    "url": "https://www.lentesplus.com/ar/producto/biofinity-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_toric_7_1.png",
+    "slug": "biofinity-toric",
+    "producto": "Biofinity Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBF105": {
+    "url": "https://www.lentesplus.com/ar/producto/biofinity",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_2_1.png",
+    "slug": "biofinity",
+    "producto": "Biofinity",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBF106": {
+    "url": "https://www.lentesplus.com/ar/producto/biofinity-xr",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_xr_4_1.png",
+    "slug": "biofinity-xr",
+    "producto": "Biofinity XR",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBF109": {
+    "url": "https://www.lentesplus.com/ar/producto/biofinity-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biofinity_multifocal_5_1.png",
+    "slug": "biofinity-multifocal",
+    "producto": "Biofinity Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBM101": {
+    "url": "https://www.lentesplus.com/ar/producto/biomedics-toric",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biomedics_toric_2_1.png",
+    "slug": "biomedics-toric",
+    "producto": "Biomedics Toric",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVBM102": {
+    "url": "https://www.lentesplus.com/ar/producto/biomedics-55-evolution-asfericos",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biomedics_55_1_1.png",
+    "slug": "biomedics-55-evolution-asfericos",
+    "producto": "Biomedics 55 Evolution (Asféricos)",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVCL101": {
+    "url": "https://www.lentesplus.com/ar/producto/clariti-1-day",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clariti_1_day_2_2.png",
+    "slug": "clariti-1-day",
+    "producto": "Clariti 1 Day",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51CVCL103": {
+    "url": "https://www.lentesplus.com/ar/producto/clariti-1-day-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/c/l/clarita_multifocal_ar_1.png",
+    "slug": "clariti-1-day-multifocal",
+    "producto": "Clariti 1 Day Multifocal",
+    "fabricante": "Cooper Vision",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC119": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-oasys-para-astigmatismo-con-hydraclear-plus",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_astigmatismo_1_1.png",
+    "slug": "acuvue-oasys-para-astigmatismo-con-hydraclear-plus",
+    "producto": "Acuvue® Oasys® para Astigmatismo con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC120": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-oasys-con-hydraclear-plus",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasis_hydraclear_1_1.jpg",
+    "slug": "acuvue-oasys-con-hydraclear-plus",
+    "producto": "Acuvue® Oasys® con HydraClear Plus",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC121": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-2",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue2_1_1.png",
+    "slug": "acuvue-2",
+    "producto": "Acuvue® 2",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC122": {
+    "url": "https://www.lentesplus.com/ar/producto/1-day-acuvue-moist-con-lacreon",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/1/_/1_day_acuvue_moist_lacreon_1_3_1.png",
+    "slug": "1-day-acuvue-moist-con-lacreon",
+    "producto": "1-Day Acuvue Moist con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC123": {
+    "url": "https://www.lentesplus.com/ar/producto/1-day-acuvue-moist-para-astigmatismo-con-lacreon",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/1/d/1day_acuvue_moist_astigmatismo_2.png",
+    "slug": "1-day-acuvue-moist-para-astigmatismo-con-lacreon",
+    "producto": "1-Day Acuvue Moist para Astigmatismo con LACREON",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC124": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-vita",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_1_2_1.png",
+    "slug": "acuvue-vita",
+    "producto": "Acuvue Vita",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC126": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-vita-para-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_vita_astigmatismo_arg_1.jpg",
+    "slug": "acuvue-vita-para-astigmatismo",
+    "producto": "Acuvue Vita para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC127": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-oasys-multifocal",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasys_multifocal.png",
+    "slug": "acuvue-oasys-multifocal",
+    "producto": "Acuvue Oasys Multifocal",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC133": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-oasys-1day-astigmatismo",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/i/m/img_hydraluxe_ar-2.jpg",
+    "slug": "acuvue-oasys-1-day-with-hydraluxe-para-astigmatismo",
+    "producto": "Acuvue® Oasys® 1-Day with Hydraluxe para Astigmatismo",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "51JJAC339": {
+    "url": "https://www.lentesplus.com/ar/producto/acuvue-oasys-1-day-con-hydraluxe",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/c/acuvue_oasys_one_day_hydralux_1.png",
+    "slug": "acuvue-oasys-1-day-con-hydraluxe",
+    "producto": "Acuvue Oasys 1-Day con HydraLuxe",
+    "fabricante": "Johnson & Johnson",
+    "tipo": "Lentes de contacto",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALAP102": {
+    "url": "https://www.lentesplus.com/ar/producto/aosept-plus-hydraglyde-360ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53alap102.jpg",
+    "slug": "aosept-plus-hydraglyde-360ml",
+    "producto": "Aosept Plus Hydraglyde 360ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALCN101": {
+    "url": "https://www.lentesplus.com/ar/producto/alcon-lagrimas-ii-x-15-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53alcn101.jpg",
+    "slug": "alcon-lagrimas-ii-x-15-ml",
+    "producto": "Alcon Lagrimas II x 15 ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALOF103": {
+    "url": "https://www.lentesplus.com/ar/producto/opti-free-express-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/optifree_express_120ml_1_1.png",
+    "slug": "opti-free-express-120ml",
+    "producto": "Opti-Free Express 120ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALOF104": {
+    "url": "https://www.lentesplus.com/ar/producto/opti-free-puremoist-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53alof104_1.jpg",
+    "slug": "opti-free-puremoist-300ml",
+    "producto": "Opti-Free Puremoist 300ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALOF105": {
+    "url": "https://www.lentesplus.com/ar/producto/opti-free-express-355ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/o/p/optifree_express_355ml_3_1.png",
+    "slug": "opti-free-express-355ml",
+    "producto": "Opti-Free Express 355ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53ALOF106": {
+    "url": "https://www.lentesplus.com/ar/producto/opti-free-puremoist-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/p/u/puremoist_120ml_1.png",
+    "slug": "opti-free-puremoist-120ml",
+    "producto": "Opti-Free Puremoist 120ml",
+    "fabricante": "Alcon Laboratories Inc.",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZAL103": {
+    "url": "https://www.lentesplus.com/ar/producto/alvera-350-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53azal103.jpg",
+    "slug": "alvera-350-ml",
+    "producto": "Alvera 350 ml",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZAN102": {
+    "url": "https://www.lentesplus.com/ar/producto/all-clean-soft-100-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53azan102.jpg",
+    "slug": "all-clean-soft-100-ml",
+    "producto": "All Clean Soft 100 ml",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZGP102": {
+    "url": "https://www.lentesplus.com/ar/producto/gp-multi-240-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53azgp102_1.jpg",
+    "slug": "gp-multi-240-ml",
+    "producto": "GP MULTI 240 ML",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZLF101": {
+    "url": "https://www.lentesplus.com/ar/producto/lacrifresh-cleaning-15-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53azlf101.jpg",
+    "slug": "lacrifresh-cleaning-15-ml",
+    "producto": "Lacrifresh Cleaning 15 ml",
+    "fabricante": "Avizor",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZLF102": {
+    "url": "https://www.lentesplus.com/ar/producto/lacrifresh-moisture-15-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/l/a/lacrifresh_moisture_15_ml_sello_1_1.png",
+    "slug": "lacrifresh-moisture-15-ml",
+    "producto": "Lacrifresh Moisture 15 ml",
+    "fabricante": "Avizor",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53AZUS102": {
+    "url": "https://www.lentesplus.com/ar/producto/unica-sensitive-100-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53azus102.jpg",
+    "slug": "unica-sensitive-100-ml",
+    "producto": "Unica Sensitive 100 ml",
+    "fabricante": "Avizor",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLAT101": {
+    "url": "https://www.lentesplus.com/ar/producto/artelac-rebalance-10ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/r/artelac_rebalance_10ml_1.png",
+    "slug": "gotas-para-los-ojos-artelac-rebalance-10ml",
+    "producto": "Gotas para los ojos Artelac Rebalance 10ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLBO102": {
+    "url": "https://www.lentesplus.com/ar/producto/solucion-boston-advance-comfort-formula-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/o/boston_advance_1.jpg",
+    "slug": "solucion-boston-advance-comfort-formula-120ml",
+    "producto": "Solución Boston Advance Comfort Fórmula 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLBT101": {
+    "url": "https://www.lentesplus.com/ar/producto/biotrue-300ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_300ml_1_1.png",
+    "slug": "biotrue-300ml",
+    "producto": "BioTrue 300ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLBT102": {
+    "url": "https://www.lentesplus.com/ar/producto/biotrue-60ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53blbt102.jpg",
+    "slug": "biotrue-60ml",
+    "producto": "BioTrue 60ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLBT103": {
+    "url": "https://www.lentesplus.com/ar/producto/biotrue-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_120ml_1_1_1.png",
+    "slug": "biotrue-120ml",
+    "producto": "BioTrue 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLBT105": {
+    "url": "https://www.lentesplus.com/ar/producto/biotrue-gotas-10-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/b/i/biotrue_gotas_2_1.jpg",
+    "slug": "biotrue-10ml",
+    "producto": "BioTrue 10ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Gotas",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLNT105": {
+    "url": "https://www.lentesplus.com/ar/producto/natura-express-500ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53blnt105.jpg",
+    "slug": "natura-express-500ml",
+    "producto": "Natura Express 500ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLRE103": {
+    "url": "https://www.lentesplus.com/ar/producto/renu-fresh-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_fresh_120ml.jpg",
+    "slug": "renu-fresh-120ml",
+    "producto": "Renu Fresh 120ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLRE106": {
+    "url": "https://www.lentesplus.com/ar/producto/renu-fresh-500ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/5/3/53blre106.jpg",
+    "slug": "renu-fresh-500ml",
+    "producto": "Renu Fresh 500ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53BLRE108": {
+    "url": "https://www.lentesplus.com/ar/producto/solucion-multiproposito-renu-advanced-x-120-ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/r/e/renu_advanced_120ml_nueva_imagen_1_1.jpg",
+    "slug": "renu-advanced-120-ml",
+    "producto": "Renu Advanced 120 ml",
+    "fabricante": "Bausch & Lomb",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53PNRL107": {
+    "url": "https://www.lentesplus.com/ar/producto/solucion-para-lentes-de-contacto-arlyt-premium-x-120ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/r/arlyt_premium_120ml_1_1.jpg",
+    "slug": "solucion-para-lentes-de-contacto-arlyt-premium-120ml",
+    "producto": "Solución para lentes de contacto Arlyt Premium 120ml",
+    "fabricante": "Poen",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53PNRL108": {
+    "url": "https://www.lentesplus.com/ar/producto/solucion-para-lentes-de-contacto-arlyt-premium-x-240ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/r/arlyt_premium_240_ml_1_1.jpg",
+    "slug": "solucion-para-lentes-de-contacto-arlyt-premium-240ml",
+    "producto": "Solución para lentes de contacto Arlyt Premium 240ml",
+    "fabricante": "Poen",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53PNRL113": {
+    "url": "https://www.lentesplus.com/ar/producto/hidratante-para-lentes-de-contacto-arlyt-fresh-x-15ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/r/arlyt_fresh_15_ml_1_1.jpg",
+    "slug": "hidratante-para-lentes-de-contacto-arlyt-fresh-15ml",
+    "producto": "Hidratante para lentes de contacto Arlyt Fresh 15ml",
+    "fabricante": "Poen",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  },
+  "53PNRL114": {
+    "url": "https://www.lentesplus.com/ar/producto/lubricante-para-lentes-de-contacto-arlyt-x-15ml",
+    "url_image": "https://www.lentesplus.com/media/catalog/product/a/r/arlyt_lubricante_15_ml_1_1.jpg",
+    "slug": "lubricante-para-lentes-de-contacto-arlyt-15ml",
+    "producto": "Lubricante para lentes de contacto Arlyt 15ml",
+    "fabricante": "Poen",
+    "tipo": "Solución",
+    "actualizado": "2026-04-17T00:00:00Z"
+  }
+}

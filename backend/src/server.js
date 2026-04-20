@@ -22,6 +22,7 @@ import config from './config.js'
 import { scrapeMany, scrapeSingle, closeBrowser } from './scraper.js'
 import { scrapeManyMock, scrapeSingleMock } from './mockScraper.js'
 import { classify, summarize } from './classifier.js'
+import { parsePromo } from './promoParser.js'
 import {
   resolveURL,
   listMappings,
@@ -36,6 +37,46 @@ app.use(cors({ origin: config.corsOrigin, credentials: false }))
 app.use(express.json({ limit: '5mb' }))
 
 // ──────────────────────────────────────────────────────────────────────────
+// Log en memoria — últimos N eventos del scrape. Se devuelve al front junto
+// con cada run para que el usuario vea qué pasó por cada URL. No persiste a
+// disco: está pensado para debugging en vivo.
+// ──────────────────────────────────────────────────────────────────────────
+const MAX_LOG = 1000
+const scrapeLog = []
+const logEvent = (level, event, payload = {}) => {
+  const entry = {
+    ts:    new Date().toISOString(),
+    level, // 'info' | 'warn' | 'error' | 'ok'
+    event, // 'batch-start' | 'row-start' | 'row-ok' | 'row-warn' | 'row-error' | 'batch-end' | ...
+    ...payload,
+  }
+  scrapeLog.push(entry)
+  if (scrapeLog.length > MAX_LOG) scrapeLog.splice(0, scrapeLog.length - MAX_LOG)
+  return entry
+}
+
+const summaryForRow = ({ row, urlInfo, scrape, verdict }) => ({
+  sku:          row?.sku || null,
+  nombre:       row?.nombre_producto || null,
+  url:          urlInfo?.url || null,
+  urlSource:    urlInfo?.source || 'none',
+  httpStatus:   scrape?.httpStatus ?? null,
+  elapsedMs:    scrape?.elapsedMs ?? null,
+  verdict:      verdict?.verdict || 'unknown',
+  severity:     verdict?.severity || 'warn',
+  reasons:      verdict?.reasons || [],
+})
+
+app.get('/api/scrap/log', (_req, res) => {
+  res.json({ count: scrapeLog.length, entries: scrapeLog.slice(-MAX_LOG) })
+})
+
+app.delete('/api/scrap/log', (_req, res) => {
+  scrapeLog.length = 0
+  res.json({ ok: true })
+})
+
+// ──────────────────────────────────────────────────────────────────────────
 // Health
 // ──────────────────────────────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
@@ -46,6 +87,30 @@ app.get('/api/health', (_req, res) => {
     concurrency: config.concurrency,
     timestamp: new Date().toISOString(),
   })
+})
+
+// ──────────────────────────────────────────────────────────────────────────
+// Proxy al CSV "original" en Google Drive.
+// El file id viene por env DRIVE_CSV_FILE_ID; si no está configurado,
+// usamos el que el usuario proveyó como default.
+// ──────────────────────────────────────────────────────────────────────────
+const DRIVE_FILE_ID = process.env.DRIVE_CSV_FILE_ID || '1fs86vREGrlU3KNqYPWKw8-qnthNFWoQU'
+
+app.get('/api/rebates-csv', async (_req, res, next) => {
+  try {
+    const url = `https://drive.usercontent.google.com/download?id=${DRIVE_FILE_ID}&export=download`
+    const upstream = await fetch(url, { redirect: 'follow' })
+    if (!upstream.ok) {
+      return res.status(upstream.status).send(`drive status ${upstream.status}`)
+    }
+    const text = await upstream.text()
+    if (/^\s*<!doctype html/i.test(text) || /^\s*<html/i.test(text)) {
+      return res.status(502).send('drive devolvió HTML (archivo no público o confirm dialog)')
+    }
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+    res.setHeader('Cache-Control', 'no-store')
+    res.send(text)
+  } catch (e) { next(e) }
 })
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -102,6 +167,9 @@ app.post('/api/scrap/run', async (req, res, next) => {
     const rows = Array.isArray(req.body?.rows) ? req.body.rows : []
     if (rows.length === 0) return res.status(400).json({ error: 'rows requerido' })
 
+    const batchId = `batch-${Date.now()}`
+    logEvent('info', 'batch-start', { batchId, total: rows.length, mode: config.mockMode ? 'mock' : 'live' })
+
     // Resolver URLs primero
     const resolved = await Promise.all(
       rows.map(async (row) => ({
@@ -110,17 +178,72 @@ app.post('/api/scrap/run', async (req, res, next) => {
       }))
     )
 
-    // Filtrar las que tienen URL para enviar al scraper
+    resolved.forEach((r) => {
+      if (!r.urlInfo.url) {
+        logEvent('warn', 'row-skip-no-url', {
+          batchId,
+          sku: r.row.sku || null,
+          nombre: r.row.nombre_producto || null,
+        })
+      }
+    })
+
+    // Filtrar las que tienen URL para enviar al scraper.
+    // Dos flujos:
+    //   · Precio tachado / unitario sin tag → selectTierQty (promo volumen)
+    //     o sólo lectura de precio (unitario).
+    //   · Tier Price / Obsequios / Pack     → flujo de carrito: rellenar
+    //     receta, ajustar qty = Qty Max promo, agregar al carrito y leer
+    //     el resumen.
+    const needsCart = (t) => t === 'tier-price' || t === 'obsequios' || t === 'pack'
     const tasks = resolved
       .filter((r) => r.urlInfo.url)
-      .map((r, idx) => ({
-        id: r.row.sku || `row-${idx}`,
-        url: r.urlInfo.url,
-        meta: { sku: r.row.sku, nombre_producto: r.row.nombre_producto },
-      }))
+      .map((r, idx) => {
+        const rule     = parsePromo(r.row)
+        const tipoPromo = (r.row.tipo_promo || '').trim()
+        const cartFlow  = needsCart(tipoPromo)
+        return {
+          id:  r.row.sku || `row-${idx}`,
+          url: r.urlInfo.url,
+          // Volumen (selector de tier en la PDP)
+          selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+          // Flujo de carrito
+          cartFlow,
+          qtyTarget: cartFlow
+            ? (Number.isFinite(parseFloat(r.row.qty_max)) ? parseFloat(r.row.qty_max) : 1)
+            : null,
+          meta: {
+            sku:             r.row.sku,
+            nombre_producto: r.row.nombre_producto,
+            tipo:            rule.tipo,
+            tipoPromo,
+            volumen:         rule.volumen,
+            qtyTarget:       cartFlow
+              ? (Number.isFinite(parseFloat(r.row.qty_max)) ? parseFloat(r.row.qty_max) : 1)
+              : null,
+          },
+        }
+      })
+
+    logEvent('info', 'scrap-tasks', { batchId, tasks: tasks.length, skipped: rows.length - tasks.length })
 
     const runner = config.mockMode ? scrapeManyMock : scrapeMany
-    const scrapeResults = await runner(tasks, { concurrency: config.concurrency })
+    const scrapeResults = await runner(tasks, {
+      concurrency: config.concurrency,
+      onProgress: (done, total, lastResult) => {
+        logEvent(lastResult?.ok ? 'ok' : 'warn', 'row-fetched', {
+          batchId,
+          done,
+          total,
+          sku:        lastResult?.meta?.sku || null,
+          url:        lastResult?.url || null,
+          httpStatus: lastResult?.httpStatus ?? null,
+          elapsedMs:  lastResult?.elapsedMs ?? null,
+          hydrated:   lastResult?.hydrated ?? null,
+          error:      lastResult?.error || null,
+        })
+      },
+    })
 
     // Index por id (sku) para combinar luego
     const byId = new Map(scrapeResults.map((r) => [r.id, r]))
@@ -129,10 +252,18 @@ app.post('/api/scrap/run', async (req, res, next) => {
       const id = r.row.sku || `row-${idx}`
       const scrape = byId.get(id) || null
       const verdict = classify({ row: r.row, scrape, urlInfo: r.urlInfo })
+      const entry = summaryForRow({ row: r.row, urlInfo: r.urlInfo, scrape, verdict })
+      logEvent(
+        verdict.severity === 'ok'    ? 'ok'   :
+        verdict.severity === 'error' ? 'error' : 'warn',
+        'row-verdict',
+        { batchId, ...entry },
+      )
       return { row: r.row, urlInfo: r.urlInfo, scrape, verdict }
     })
 
     const summary = summarize(results.map((r) => r.verdict))
+    logEvent('info', 'batch-end', { batchId, ...summary })
 
     res.json({
       mode: config.mockMode ? 'mock' : 'live',
@@ -140,7 +271,10 @@ app.post('/api/scrap/run', async (req, res, next) => {
       results,
       timestamp: new Date().toISOString(),
     })
-  } catch (e) { next(e) }
+  } catch (e) {
+    logEvent('error', 'batch-error', { message: e?.message || String(e) })
+    next(e)
+  }
 })
 
 // Scrap de una sola fila (para botones de "re-scrap" individual)
@@ -148,15 +282,42 @@ app.post('/api/scrap/single', async (req, res, next) => {
   try {
     const row = req.body?.row
     if (!row) return res.status(400).json({ error: 'row requerido' })
+    logEvent('info', 'single-start', { sku: row.sku || null, nombre: row.nombre_producto || null })
+
     const urlInfo = await resolveURL(row)
     let scrape = null
     if (urlInfo.url) {
       const single = config.mockMode ? scrapeSingleMock : scrapeSingle
-      scrape = await single(urlInfo.url, { sku: row.sku, nombre_producto: row.nombre_producto })
+      const rule = parsePromo(row)
+      const needsCart = (t) => t === 'tier-price' || t === 'obsequios' || t === 'pack'
+      const tipoPromo = (row.tipo_promo || '').trim()
+      const cartFlow  = needsCart(tipoPromo)
+      const qtyTarget = cartFlow
+        ? (Number.isFinite(parseFloat(row.qty_max)) ? parseFloat(row.qty_max) : 1)
+        : null
+      scrape = await single(urlInfo.url, {
+        sku: row.sku,
+        nombre_producto: row.nombre_producto,
+        selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+        cartFlow,
+        qtyTarget,
+      })
+    } else {
+      logEvent('warn', 'row-skip-no-url', { sku: row.sku || null, nombre: row.nombre_producto || null })
     }
     const verdict = classify({ row, scrape, urlInfo })
+    const entry = summaryForRow({ row, urlInfo, scrape, verdict })
+    logEvent(
+      verdict.severity === 'ok'    ? 'ok'   :
+      verdict.severity === 'error' ? 'error' : 'warn',
+      'single-verdict',
+      entry,
+    )
     res.json({ row, urlInfo, scrape, verdict, mode: config.mockMode ? 'mock' : 'live' })
-  } catch (e) { next(e) }
+  } catch (e) {
+    logEvent('error', 'single-error', { message: e?.message || String(e) })
+    next(e)
+  }
 })
 
 // ──────────────────────────────────────────────────────────────────────────

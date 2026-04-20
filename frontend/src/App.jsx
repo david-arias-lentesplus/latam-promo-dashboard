@@ -9,6 +9,7 @@ import EmailBuilder from './components/EmailBuilder'
 import BannerBuilder from './components/BannerBuilder'
 import RawData from './components/RawData'
 import { useRebatesData } from './hooks/useRebatesData'
+import { useUrlMappings, enrichRowsWithMappings } from './hooks/useUrlMappings'
 import { PAISES, PAIS_NOMBRES } from './data/mockData'
 import { parseDate } from './utils/dateUtils'
 
@@ -22,9 +23,15 @@ export default function App() {
   const [dateTo, setDateTo] = useState(todayStr())
 
   const { data, loading, loadingProgress, loadingStatus, source, lastUpdated, refetch } = useRebatesData()
+  const { map: urlMap } = useUrlMappings()
+
+  // Inyectamos url / url_image / slug en cada fila desde el mapeo SKU → URL.
+  // Esto hace que los componentes puedan mostrar la imagen del producto sin
+  // pedirla por separado.
+  const enrichedData = enrichRowsWithMappings(data, urlMap)
 
   // Filter data by date range: keep rows whose promo overlaps the selected range
-  const filteredByDate = data.filter(item => {
+  const filteredByDate = enrichedData.filter(item => {
     const start = parseDate(item.fecha_inicio)
     const end = parseDate(item.fecha_fin)
     const from = parseDate(dateFrom)
@@ -45,7 +52,7 @@ export default function App() {
       case 'banner-builder':
         return <BannerBuilder data={filteredByDate} selectedPais={selectedPais} />
       case 'raw-data':
-        return <RawData data={filteredByDate} totalCount={data.length} dateFrom={dateFrom} dateTo={dateTo} />
+        return <RawData data={filteredByDate} totalCount={enrichedData.length} dateFrom={dateFrom} dateTo={dateTo} />
       default:
         return <Dashboard data={filteredByDate} selectedPais={selectedPais} />
     }
@@ -141,8 +148,8 @@ export default function App() {
           <div className="ml-auto flex items-center gap-3">
             <span className="text-xs text-gray-400">
               <span className="font-semibold text-gray-600">{filteredByDate.length}</span> registros
-              {data.length !== filteredByDate.length && (
-                <span className="text-gray-300"> / {data.length} total</span>
+              {enrichedData.length !== filteredByDate.length && (
+                <span className="text-gray-300"> / {enrichedData.length} total</span>
               )}
             </span>
             {lastUpdated && (

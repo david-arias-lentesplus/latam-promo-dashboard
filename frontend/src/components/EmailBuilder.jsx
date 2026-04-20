@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Plus, MessageSquare, Image, Calendar } from 'lucide-react'
 import { hasBannerCopy, hasWhatsApp } from '../utils/filterUtils'
 import { PAIS_NOMBRES, FABRICANTE_DISPLAY } from '../data/mockData'
+import ProductImage from './ProductImage'
 
 // Tipos de correo — cada uno define su propia lógica de selección.
 const TIPOS_CORREO = [
@@ -107,14 +108,33 @@ const pickBannerByFabricante = (items) => {
 
 export default function EmailBuilder({ data, selectedPais }) {
   const [tipoCorreo, setTipoCorreo] = useState('bestseller')
+  const [tipoProducto, setTipoProducto] = useState('Todos')
+
+  // Catálogo de tipos disponibles: los derivamos del dataset actual para que
+  // el dropdown siempre refleje lo que hay en pantalla (sin tipos huérfanos).
+  const tipoOptions = useMemo(() => {
+    const set = new Set()
+    data.forEach(d => {
+      const t = (d.tipo_producto || '').trim()
+      if (t) set.add(t)
+    })
+    return ['Todos', ...Array.from(set).sort((a, b) => a.localeCompare(b))]
+  }, [data])
 
   // data ya viene filtrado por rango global desde App.jsx.
-  // Aplicar país en este componente.
+  // Aplicar país + tipo de producto en este componente.
+  // Además descartamos productos sin SKU (o con SKU vacío): no sirven para
+  // generar campañas porque no son productos reales de catálogo.
   const visible = useMemo(() => {
-    return (selectedPais && selectedPais !== 'Todos')
-      ? data.filter(d => d.pais === selectedPais)
-      : data
-  }, [data, selectedPais])
+    let rows = data.filter(d => d.sku && String(d.sku).trim() !== '')
+    if (selectedPais && selectedPais !== 'Todos') {
+      rows = rows.filter(d => d.pais === selectedPais)
+    }
+    if (tipoProducto && tipoProducto !== 'Todos') {
+      rows = rows.filter(d => d.tipo_producto === tipoProducto)
+    }
+    return rows
+  }, [data, selectedPais, tipoProducto])
 
   const bestsellers = useMemo(() => pickBestsellers(visible), [visible])
   const bannerGroups = useMemo(() => pickBannerByFabricante(visible), [visible])
@@ -138,24 +158,65 @@ export default function EmailBuilder({ data, selectedPais }) {
         </p>
       </div>
 
-      {/* Control principal: Tipo de Correo */}
+      {/* Controles principales: Tipo de Correo + Tipo de Producto */}
       <div className="card">
-        <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
-          Tipo de Correo
-        </label>
-        <select
-          value={tipoCorreo}
-          onChange={e => setTipoCorreo(e.target.value)}
-          className="filter-select w-full md:w-80"
-        >
-          {TIPOS_CORREO.map(t => (
-            <option key={t.value} value={t.value}>{t.label}</option>
-          ))}
-        </select>
-        <p className="text-[11px] text-gray-400 italic mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+              Tipo de Correo
+            </label>
+            <select
+              value={tipoCorreo}
+              onChange={e => setTipoCorreo(e.target.value)}
+              className="filter-select w-full"
+            >
+              {TIPOS_CORREO.map(t => (
+                <option key={t.value} value={t.value}>{t.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
+              Tipo de Producto
+              {tipoProducto !== 'Todos' && (
+                <span className="ml-2 text-[10px] font-bold text-white bg-red-600 rounded-full px-1.5 py-0.5 normal-case tracking-normal">
+                  1 activo
+                </span>
+              )}
+            </label>
+            <div className="flex gap-2">
+              <select
+                value={tipoProducto}
+                onChange={e => setTipoProducto(e.target.value)}
+                className="filter-select w-full"
+              >
+                {tipoOptions.map(t => (
+                  <option key={t} value={t}>
+                    {t === 'Todos' ? 'Todos los tipos' : t}
+                  </option>
+                ))}
+              </select>
+              {tipoProducto !== 'Todos' && (
+                <button
+                  onClick={() => setTipoProducto('Todos')}
+                  className="px-2.5 py-1.5 text-xs font-semibold text-gray-500 bg-gray-100 rounded-lg hover:bg-gray-200 shrink-0"
+                  title="Quitar filtro de tipo"
+                >
+                  Limpiar
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-gray-400 italic mt-3">
           {tipoCorreo === 'bestseller'
             ? 'Top 6 productos con la mejor promoción, fabricantes variados (prioriza Johnson & Johnson).'
             : 'Mejor promoción por laboratorio, mostrando los productos a los que aplica cada oferta.'}
+          {tipoProducto !== 'Todos' && (
+            <> · Limitado a <span className="font-semibold text-gray-600 not-italic">{tipoProducto}</span>.</>
+          )}
         </p>
       </div>
 
@@ -194,12 +255,28 @@ export default function EmailBuilder({ data, selectedPais }) {
                       </span>
                     </div>
 
+                    {/* Imagen del producto */}
+                    <div className="flex justify-center mb-3">
+                      <ProductImage
+                        src={item.url_image}
+                        alt={item.nombre_producto}
+                        size="xl"
+                        rounded="xl"
+                        fallbackBg={tierConfig.bg}
+                      />
+                    </div>
+
                     <h4 className="font-headline font-bold text-gray-900 text-sm leading-tight mb-1">
                       {item.nombre_producto}
                     </h4>
-                    <p className="text-xs text-gray-400 mb-3">
+                    <p className="text-xs text-gray-400 mb-1">
                       {item.sku} · {item.pais}
                     </p>
+                    {item.tipo_producto && (
+                      <p className="text-[10px] font-semibold text-gray-500 bg-gray-100 rounded-md inline-block px-1.5 py-0.5 mb-3">
+                        {item.tipo_producto}
+                      </p>
+                    )}
 
                     <p className="text-xs text-red-600 font-semibold mb-3 flex items-center gap-1.5">
                       {withBanner && <Image size={11} />}
@@ -301,12 +378,13 @@ export default function EmailBuilder({ data, selectedPais }) {
                             key={item.id}
                             className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100"
                           >
-                            <div
-                              className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0"
-                              style={{ background: tierConfig.bg }}
-                            >
-                              <Image size={14} />
-                            </div>
+                            <ProductImage
+                              src={item.url_image}
+                              alt={item.nombre_producto}
+                              size="md"
+                              rounded="lg"
+                              fallbackBg={tierConfig.bg}
+                            />
                             <div className="flex-1 min-w-0">
                               <p className="text-xs font-semibold text-gray-800 truncate">
                                 {item.nombre_producto}

@@ -3,13 +3,33 @@ import Papa from 'papaparse'
 import { mockData } from '../data/mockData'
 import { parseCSVRow } from '../utils/filterUtils'
 
+// ---------------------------------------------------------------------------
+// useRebatesData
+//
 // Estrategia de carga (en orden de prioridad):
-// 1. /rebates.csv — archivo local en /public, siempre disponible, sin CORS
-// 2. /sheet-csv   — proxy de Vite hacia Google Sheets (dev), sin CORS
-// 3. mockData     — 10 registros de demo como último recurso
+//
+//   1. /drive-csv      — Archivo CSV "original" del usuario en Google Drive
+//                        (file id 1fs86vREGrlU3KNqYPWKw8-qnthNFWoQU).
+//                        Es la fuente de verdad; cambia seguido. Se busca
+//                        primero tanto en el primer load como en cada
+//                        refetch para que Home Slider / Dashboard siempre
+//                        muestren lo más actual.
+//   2. /api/rebates-csv — Proxy del backend (para prod, donde no hay Vite
+//                        dev-proxy). Apunta al mismo Drive file.
+//   3. /rebates.csv    — Copia local publicada en /public. Sirve cuando
+//                        no hay red / Drive está caído.
+//   4. /sheet-csv      — Proxy legacy hacia una hoja de Google Sheets.
+//   5. mockData        — Datos demo como último recurso.
+//
+// Cada intento agrega `?t=<timestamp>` para bypasear caches agresivos del
+// navegador + `cache: 'no-store'` por si el Service Worker estuviera en
+// medio.
+// ---------------------------------------------------------------------------
 
-const LOCAL_CSV  = '/rebates.csv'
-const PROXY_CSV  = '/sheet-csv'
+const DRIVE_CSV    = '/drive-csv'
+const BACKEND_CSV  = '/api/rebates-csv'
+const LOCAL_CSV    = '/rebates.csv'
+const SHEET_CSV    = '/sheet-csv'
 
 const parseText = (text) => {
   return new Promise((resolve, reject) => {
@@ -28,9 +48,16 @@ const parseText = (text) => {
 }
 
 const tryFetch = async (url) => {
-  const res = await fetch(url)
+  const bust = (url.includes('?') ? '&' : '?') + 't=' + Date.now()
+  const res = await fetch(url + bust, { cache: 'no-store' })
   if (!res.ok) throw new Error(`HTTP ${res.status} — ${url}`)
-  return res.text()
+  const text = await res.text()
+  // Drive a veces responde una página HTML de "confirm download" si el
+  // archivo no es público; detectamos ese caso y lo tratamos como error.
+  if (/^\s*<!doctype html/i.test(text) || /^\s*<html/i.test(text)) {
+    throw new Error(`La respuesta de ${url} parece HTML, no CSV`)
+  }
+  return text
 }
 
 export const useRebatesData = () => {
@@ -42,58 +69,48 @@ export const useRebatesData = () => {
   const [lastUpdated, setLastUpdated]     = useState(null)
   const [source, setSource]               = useState('mock')
 
+  const applyParsed = (parsed, srcLabel) => {
+    setLoadingProgress(100)
+    setLoadingStatus(`${parsed.length.toLocaleString()} registros cargados`)
+    setData(parsed)
+    setSource(srcLabel)
+    setLastUpdated(new Date())
+    setTimeout(() => setLoading(false), 350)
+  }
+
   const fetchCSV = async () => {
     setLoading(true)
     setError(null)
 
-    // ── Intento 1: archivo local /public/rebates.csv ──────────────────────
-    try {
-      setLoadingProgress(10)
-      setLoadingStatus('Cargando archivo local...')
-      const text = await tryFetch(LOCAL_CSV)
+    // Orden de intentos con etiquetas legibles para los logs y el progreso.
+    const attempts = [
+      { url: DRIVE_CSV,   label: 'Drive original', source: 'drive',   progress: 20 },
+      { url: BACKEND_CSV, label: 'Backend proxy',  source: 'backend', progress: 35 },
+      { url: LOCAL_CSV,   label: 'Archivo local',  source: 'local',   progress: 55 },
+      { url: SHEET_CSV,   label: 'Google Sheets',  source: 'live',    progress: 70 },
+    ]
 
-      setLoadingProgress(55)
-      setLoadingStatus('Procesando registros...')
-      const parsed = await parseText(text)
+    for (const a of attempts) {
+      try {
+        setLoadingProgress(a.progress)
+        setLoadingStatus(`Cargando ${a.label}...`)
+        const text = await tryFetch(a.url)
 
-      if (parsed.length > 0) {
-        setLoadingProgress(100)
-        setLoadingStatus(`${parsed.length.toLocaleString()} registros cargados`)
-        setData(parsed)
-        setSource('local')
-        setLastUpdated(new Date())
-        setTimeout(() => setLoading(false), 350)
-        return
+        setLoadingProgress(Math.min(90, a.progress + 25))
+        setLoadingStatus('Procesando registros...')
+        const parsed = await parseText(text)
+
+        if (parsed.length > 0) {
+          applyParsed(parsed, a.source)
+          return
+        }
+      } catch (e) {
+        console.warn(`[rebates] ${a.label} falló:`, e.message)
+        setError((prev) => prev || e.message)
       }
-    } catch (e) {
-      console.warn('[rebates] Local CSV failed:', e.message)
     }
 
-    // ── Intento 2: proxy Vite → Google Sheets ────────────────────────────
-    try {
-      setLoadingProgress(30)
-      setLoadingStatus('Conectando con Google Sheets...')
-      const text = await tryFetch(PROXY_CSV)
-
-      setLoadingProgress(70)
-      setLoadingStatus('Procesando registros...')
-      const parsed = await parseText(text)
-
-      if (parsed.length > 0) {
-        setLoadingProgress(100)
-        setLoadingStatus(`${parsed.length.toLocaleString()} registros cargados`)
-        setData(parsed)
-        setSource('live')
-        setLastUpdated(new Date())
-        setTimeout(() => setLoading(false), 350)
-        return
-      }
-    } catch (e) {
-      console.warn('[rebates] Proxy CSV failed:', e.message)
-      setError(e.message)
-    }
-
-    // ── Intento 3: datos de demo ──────────────────────────────────────────
+    // Último recurso: datos de demo
     setLoadingProgress(100)
     setLoadingStatus('Usando datos de demostración')
     setData(mockData)

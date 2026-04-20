@@ -50,8 +50,11 @@ const toLegacyVerdict = (expected, backendVerdict) => {
       return expected === 'should-be-on' ? 'match-on' : 'discrepancy-on'
     case 'missing':
     case 'out-of-stock':
+    case 'tier-not-found':
       return expected === 'should-be-on' ? 'discrepancy-off' : 'match-off'
     case 'discount-mismatch':
+    case 'pct-mismatch':
+    case 'tier-mismatch':
       return 'discrepancy-on'
     case 'no-url':
     case 'guess-url':
@@ -76,11 +79,14 @@ const normalizeBackendResult = (item, idx) => {
     fetchedAt:    new Date().toISOString(),
     httpStatus:   scrape.httpStatus ?? null,
     expected,
+    // Datos ricos del clasificador
+    expectedRule: v.expected || null,   // { tipo, descuentoPct, volumen, ... }
+    observed:     v.observed || v.found || null, // { priceNow, priceMarked, tiers, matchedTier, ... }
     verdict:      v.verdict || 'unknown',
     legacyVerdict: toLegacyVerdict(expected, v.verdict),
     severity:     v.severity || 'warn',
     reasons:      v.reasons || [],
-    found:        v.found || (scrape.data || null),
+    found:        v.found || v.observed || (scrape.data || null),
     mode:         'remote',
     notes:        (v.reasons && v.reasons[0]) || '',
   }
@@ -177,9 +183,29 @@ export async function scrapSingleRow(row) {
   }
 }
 
+// ─── Scrape log (backend) ──────────────────────────────────────────────────
+export async function fetchScrapeLog() {
+  try {
+    const r = await fetch('/api/scrap/log', { cache: 'no-store' })
+    if (!r.ok) return { entries: [] }
+    return r.json()
+  } catch {
+    return { entries: [] }
+  }
+}
+
+export async function clearScrapeLog() {
+  try {
+    const r = await fetch('/api/scrap/log', { method: 'DELETE' })
+    return r.ok
+  } catch { return false }
+}
+
 // ─── Helpers para la UI ─────────────────────────────────────────────────────
 const DISCREPANCY_BACKEND = new Set([
-  'discount-mismatch', 'missing', 'out-of-stock', 'page-error',
+  'discount-mismatch', 'pct-mismatch',
+  'missing', 'out-of-stock', 'page-error',
+  'tier-not-found', 'tier-mismatch',
 ])
 
 export const isDiscrepancy = (v) => {

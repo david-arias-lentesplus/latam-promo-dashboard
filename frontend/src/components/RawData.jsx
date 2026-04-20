@@ -2,8 +2,10 @@ import { useState, useMemo } from 'react'
 import { Search, ChevronUp, ChevronDown, ChevronsUpDown, Download, Filter, X } from 'lucide-react'
 import { getPromoStatus, getStatusConfig, formatDate, parseDate } from '../utils/dateUtils'
 import { PAIS_NOMBRES } from '../data/mockData'
+import ProductImage from './ProductImage'
 
 const COLUMNS = [
+  { key: 'imagen',               label: '',                width: 'w-14' },
   { key: 'pais',                 label: 'País',            width: 'w-20' },
   { key: 'fabricante',           label: 'Fabricante',      width: 'w-36' },
   { key: 'sku',                  label: 'SKU',             width: 'w-32' },
@@ -122,9 +124,10 @@ export default function RawData({ data, totalCount, dateFrom, dateTo }) {
 
   // CSV export
   const exportCSV = () => {
-    const headers = COLUMNS.filter(c => c.key !== 'status').map(c => c.label)
+    const exportCols = COLUMNS.filter(c => c.key !== 'status' && c.key !== 'imagen')
+    const headers = exportCols.map(c => c.label)
     const csvRows = sorted.map(r =>
-      COLUMNS.filter(c => c.key !== 'status').map(c => {
+      exportCols.map(c => {
         const v = r[c.key]
         if (c.key === 'fecha_inicio' || c.key === 'fecha_fin') return formatDate(v)
         return String(v ?? '').replace(/,/g, ';')
@@ -307,18 +310,23 @@ export default function RawData({ data, totalCount, dateFrom, dateTo }) {
           <table className="w-full text-sm min-w-max">
             <thead>
               <tr className="border-b border-gray-100" style={{ background: '#F8FAFC' }}>
-                {COLUMNS.map(col => (
-                  <th
-                    key={col.key}
-                    onClick={() => handleSort(col.key)}
-                    className={`px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700 select-none ${col.width}`}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      {col.label}
-                      <SortIcon col={col.key} />
-                    </div>
-                  </th>
-                ))}
+                {COLUMNS.map(col => {
+                  const sortable = col.key !== 'imagen'
+                  return (
+                    <th
+                      key={col.key}
+                      onClick={sortable ? () => handleSort(col.key) : undefined}
+                      className={`px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider select-none ${
+                        sortable ? 'cursor-pointer hover:text-gray-700' : ''
+                      } ${col.width}`}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        {col.label}
+                        {sortable && <SortIcon col={col.key} />}
+                      </div>
+                    </th>
+                  )
+                })}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -326,6 +334,16 @@ export default function RawData({ data, totalCount, dateFrom, dateTo }) {
                 const statusConfig = getStatusConfig(row.status)
                 return (
                   <tr key={row.id} className="hover:bg-gray-50 transition-colors">
+                    {/* Imagen */}
+                    <td className="px-3 py-2">
+                      <ProductImage
+                        src={row.url_image}
+                        alt={row.nombre_producto}
+                        size="xs"
+                        rounded="md"
+                      />
+                    </td>
+
                     {/* País */}
                     <td className="px-4 py-2.5">
                       <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-700">

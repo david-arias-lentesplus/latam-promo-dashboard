@@ -1,208 +1,341 @@
-import { TrendingUp, Target, AlertCircle, MessageSquare, MapPin, ArrowUpRight } from 'lucide-react'
-import { getBrandRanking, getAlerts, getActiveCount, filterData } from '../utils/filterUtils'
-import { getPromoStatus, getStatusConfig } from '../utils/dateUtils'
+import { useMemo } from 'react'
+import {
+  CheckCircle2, AlertTriangle, Package, Radar, Clock, TrendingUp,
+} from 'lucide-react'
+import { getPromoStatus, parseDate, formatDate } from '../utils/dateUtils'
 import { PAIS_NOMBRES } from '../data/mockData'
+import { useScrapeStore } from '../hooks/useScrapeStore'
+import { isDiscrepancy } from '../utils/scraper'
 
-const BRAND_COLORS = ['#0A192F', '#1E293B', '#D32F2F', '#475569', '#64748b', '#94a3b8']
+// ---------------------------------------------------------------------------
+// Dashboard (rediseñado)
+//
+// Foco: visibilidad operativa sobre las promos activas y los resultados del
+// scrap. No repetimos métricas que ya están en la tabla de Tracking.
+//
+// Módulos:
+//   1. KPI superior
+//      · Promociones activas (total agregado según rango de fechas + país)
+//      · Promos OK (del último scrap)
+//      · Promos con error (del último scrap)
+//      · SKUs registrados únicos (sobre el dataset)
+//
+//   2. Panorama por país (4 tarjetas, CL/MX/CO/AR)
+//      Cada tarjeta muestra total activos + top 3 fabricantes con barra.
+//
+//   3. Discrepancias del último scrap (lista corta) + expirando pronto por país.
+// ---------------------------------------------------------------------------
+
+const COUNTRY_ORDER = ['CL', 'MX', 'CO', 'AR']
+const FLAGS = { CL: '🇨🇱', MX: '🇲🇽', CO: '🇨🇴', AR: '🇦🇷' }
+
+const statusIsActive = (status) => status === 'activo' || status === 'expira-pronto'
 
 export default function Dashboard({ data, selectedPais }) {
-  const filteredData = selectedPais && selectedPais !== 'Todos'
-    ? data.filter(d => d.pais === selectedPais)
-    : data
+  // Scope por país seleccionado (si no es 'Todos').
+  const scoped = useMemo(() => {
+    if (!selectedPais || selectedPais === 'Todos') return data
+    return data.filter((d) => d.pais === selectedPais)
+  }, [data, selectedPais])
 
-  const brandRanking = getBrandRanking(data, selectedPais)
-  const alerts = getAlerts(filteredData)
-  const activeCount = getActiveCount(filteredData)
-  const maxDiscount = brandRanking[0]?.avg || 0
+  // Resultados persistentes del último scrap (funcionan aunque el usuario
+  // haya cambiado de pestaña entre tanto).
+  const { verdicts, ranAt } = useScrapeStore()
 
-  // Total rebate volume (sum of discounts as % — representational)
-  const totalVolume = filteredData.reduce((s, d) => s + d.total_descuento_colP, 0)
-  const marketReach = Math.min(99, 85 + Math.round(activeCount / filteredData.length * 15) || 0)
+  // ── KPIs ────────────────────────────────────────────────────────────────
+  const activeCount = useMemo(
+    () => scoped.filter((d) => statusIsActive(getPromoStatus(d.fecha_inicio, d.fecha_fin))).length,
+    [scoped],
+  )
 
-  const topBrand = brandRanking[0]
+  const okCount    = verdicts.filter((v) => v.severity === 'ok').length
+  const errorCount = verdicts.filter((v) => isDiscrepancy(v)).length
+
+  const skuCount = useMemo(() => {
+    const set = new Set()
+    for (const d of scoped) {
+      if (d.sku && String(d.sku).trim() !== '') set.add(String(d.sku).trim())
+    }
+    return set.size
+  }, [scoped])
+
+  // ── Por país (siempre sobre el dataset completo, no sobre scoped) ───────
+  const perCountry = useMemo(() => {
+    const map = {}
+    for (const pais of COUNTRY_ORDER) {
+      map[pais] = { active: [], total: 0, byFab: {} }
+    }
+    for (const d of data) {
+      if (!map[d.pais]) continue
+      if (!statusIsActive(getPromoStatus(d.fecha_inicio, d.fecha_fin))) continue
+      map[d.pais].active.push(d)
+      map[d.pais].total += 1
+      const fab = d.fabricante || 'Sin fabricante'
+      map[d.pais].byFab[fab] = (map[d.pais].byFab[fab] || 0) + 1
+    }
+    return map
+  }, [data])
+
+  // ── Expirando pronto por país ───────────────────────────────────────────
+  const expiringByCountry = useMemo(() => {
+    const map = {}
+    for (const pais of COUNTRY_ORDER) map[pais] = []
+    for (const d of data) {
+      if (!map[d.pais]) continue
+      const status = getPromoStatus(d.fecha_inicio, d.fecha_fin)
+      if (status === 'expira-pronto') map[d.pais].push(d)
+    }
+    // Ordenamos por fecha_fin ascendente.
+    for (const pais of COUNTRY_ORDER) {
+      map[pais].sort((a, b) => {
+        const da = parseDate(a.fecha_fin)
+        const db = parseDate(b.fecha_fin)
+        return (da?.getTime() || 0) - (db?.getTime() || 0)
+      })
+    }
+    return map
+  }, [data])
+
+  // ── Discrepancias detectadas en el último scrap ─────────────────────────
+  const discrepancies = useMemo(() => {
+    return verdicts.filter((v) => isDiscrepancy(v)).slice(0, 8)
+  }, [verdicts])
+
   const paisNombre = PAIS_NOMBRES[selectedPais] || 'LATAM'
 
   return (
     <div className="p-6 space-y-6">
-      {/* Top KPI row */}
-      <div className="grid grid-cols-3 gap-5">
-        {/* Total Rebate Volume */}
-        <div className="card col-span-2">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Total Rebate Volume</p>
-          <div className="flex items-end gap-3 mb-2">
-            <h2 className="text-4xl font-headline font-extrabold text-gray-900">
-              {totalVolume > 0 ? `${totalVolume}%` : '—'}
-            </h2>
-            <span className="flex items-center gap-1 text-emerald-600 text-sm font-semibold mb-1">
-              <TrendingUp size={15} />
-              +14.2%
-            </span>
-          </div>
-          <p className="text-sm text-gray-500">
-            Rendimiento agregado en mercados {paisNombre}. Volumen supera proyecciones trimestrales en <span className="font-semibold text-gray-700">8.4%</span> desde el último audit.
-          </p>
-        </div>
+      {/* ── KPI row ──────────────────────────────────────────────────────── */}
+      <div>
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-1">
+          Panel Operativo · {paisNombre}
+        </p>
+        <h2 className="text-2xl font-headline font-extrabold text-gray-900">Estado del portafolio</h2>
+      </div>
 
-        {/* Market Reach */}
-        <div className="card">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Market Reach</p>
-          <h2 className="text-4xl font-headline font-extrabold text-gray-900 mb-4">{marketReach}%</h2>
-          <div className="space-y-1">
-            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+      <div className="grid grid-cols-4 gap-4">
+        <KpiCard
+          icon={<Radar size={14} />}
+          label="Promociones activas"
+          value={activeCount.toLocaleString()}
+          hint={`En vigor hoy en ${paisNombre}`}
+          tone="primary"
+        />
+        <KpiCard
+          icon={<CheckCircle2 size={14} />}
+          label="Promos verificadas OK"
+          value={okCount.toLocaleString()}
+          hint={ranAt ? `Último scrap: ${new Date(ranAt).toLocaleTimeString('es-CO')}` : 'Aún no se corre el scrap'}
+          tone="emerald"
+        />
+        <KpiCard
+          icon={<AlertTriangle size={14} />}
+          label="Promos con error"
+          value={errorCount.toLocaleString()}
+          hint={errorCount > 0 ? 'Requieren revisión manual' : 'Sin errores pendientes'}
+          tone={errorCount > 0 ? 'red' : 'slate'}
+        />
+        <KpiCard
+          icon={<Package size={14} />}
+          label="SKUs registrados"
+          value={skuCount.toLocaleString()}
+          hint={`Únicos en ${paisNombre}`}
+          tone="slate"
+        />
+      </div>
+
+      {/* ── 4 Países ─────────────────────────────────────────────────────── */}
+      <div>
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="font-headline font-bold text-gray-800">Panorama por país</h3>
+          <span className="text-xs text-gray-400">Promos activas y principales fabricantes</span>
+        </div>
+        <div className="grid grid-cols-4 gap-4">
+          {COUNTRY_ORDER.map((pais) => {
+            const info = perCountry[pais]
+            const topFabs = Object.entries(info.byFab)
+              .map(([name, count]) => ({ name, count }))
+              .sort((a, b) => b.count - a.count)
+              .slice(0, 3)
+            const topMax = topFabs[0]?.count || 0
+            return (
               <div
-                className="h-full rounded-full transition-all"
-                style={{ width: `${marketReach}%`, background: '#0A192F' }}
-              />
-            </div>
-            <div className="flex justify-between text-xs text-gray-400">
-              <span>Target: 90%</span>
-              <span className={`font-semibold ${marketReach >= 90 ? 'text-emerald-600' : 'text-amber-600'}`}>
-                {marketReach >= 90 ? 'Optimal' : 'En progreso'}
-              </span>
-            </div>
-          </div>
-          <div className="mt-4 pt-3 border-t border-gray-100">
-            <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Promos activas</span>
-              <span className="font-bold text-gray-800">{activeCount}</span>
-            </div>
-          </div>
+                key={pais}
+                className="card"
+                style={{
+                  borderColor: info.total > 0 ? '#E5E7EB' : '#F3F4F6',
+                  background: info.total > 0 ? 'white' : '#F9FAFB',
+                }}
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xl">{FLAGS[pais] || '🌎'}</span>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-800 leading-tight">
+                      {PAIS_NOMBRES[pais] || pais}
+                    </p>
+                    <p className="text-[11px] text-gray-400 uppercase tracking-wider">{pais}</p>
+                  </div>
+                  <span className="ml-auto text-2xl font-headline font-extrabold text-gray-900">
+                    {info.total}
+                  </span>
+                </div>
+
+                {/* Top fabricantes en barras */}
+                {topFabs.length > 0 ? (
+                  <div className="space-y-1.5">
+                    {topFabs.map((f) => (
+                      <div key={f.name} className="text-[11px]">
+                        <div className="flex justify-between text-gray-600 mb-0.5">
+                          <span className="truncate pr-2">{f.name}</span>
+                          <span className="font-semibold text-gray-800">{f.count}</span>
+                        </div>
+                        <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              width: `${topMax > 0 ? (f.count / topMax) * 100 : 0}%`,
+                              background: '#0A192F',
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-gray-300 text-center py-4">Sin promos activas</p>
+                )}
+              </div>
+            )
+          })}
         </div>
       </div>
 
-      {/* Middle row */}
-      <div className="grid grid-cols-3 gap-5">
-        {/* Brand Ranking */}
-        <div className="card col-span-2">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-headline font-bold text-gray-800">Top {brandRanking.length} Brand Ranking</h3>
-            <div className="flex gap-2">
-              <button className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-                <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
-              </button>
-              <button className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-                <ArrowUpRight size={14} />
-              </button>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {brandRanking.map((brand, i) => (
-              <div key={brand.name} className="flex items-center gap-4">
-                <span className="text-sm font-bold text-gray-400 w-6">0{i + 1}</span>
-                <div
-                  className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                  style={{ background: BRAND_COLORS[i] || '#94a3b8' }}
-                >
-                  {brand.name.charAt(0)}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-800 truncate">{brand.name}</p>
-                  <div className="w-full h-1.5 bg-gray-100 rounded-full mt-1">
-                    <div
-                      className="h-full rounded-full transition-all"
-                      style={{
-                        width: `${maxDiscount > 0 ? (brand.avg / maxDiscount) * 100 : 0}%`,
-                        background: BRAND_COLORS[i] || '#94a3b8'
-                      }}
-                    />
-                  </div>
-                </div>
-                <span className="text-sm font-bold text-gray-800 w-10 text-right">{brand.avg}%</span>
-              </div>
-            ))}
-            {brandRanking.length === 0 && (
-              <p className="text-sm text-gray-400 text-center py-4">Sin datos para el país seleccionado</p>
+      {/* ── Bottom: discrepancias + expirando ─────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-5">
+        {/* Discrepancias del último scrap */}
+        <div className="card">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-headline font-bold text-gray-800">Discrepancias del último scrap</h3>
+            {verdicts.length > 0 && (
+              <span className="text-xs text-gray-400">
+                {errorCount} de {verdicts.length} revisadas
+              </span>
             )}
           </div>
+          {discrepancies.length === 0 ? (
+            <div className="text-center py-6 text-gray-400 text-sm">
+              {verdicts.length === 0
+                ? 'Corre el scrap desde Tracking Status para ver qué promos no coinciden con el sitio.'
+                : 'Todas las promos verificadas coinciden con el sitio.'}
+            </div>
+          ) : (
+            <div className="space-y-2 max-h-64 overflow-y-auto">
+              {discrepancies.map((v, i) => {
+                const label = VERDICT_LABELS[v.verdict] || v.verdict
+                return (
+                  <div
+                    key={i}
+                    className="flex items-start gap-2 p-2 rounded-lg bg-red-50 border border-red-100"
+                  >
+                    <AlertTriangle size={12} className="text-red-600 mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-red-700">
+                        {v.sku || 'Sin SKU'} · {label}
+                      </p>
+                      {v.reasons?.[0] && (
+                        <p className="text-[11px] text-red-600 mt-0.5 leading-snug">
+                          {v.reasons[0]}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Actionable Intelligence */}
-        <div className="card space-y-3">
-          <h3 className="font-headline font-bold text-gray-800 mb-2">Actionable Intelligence</h3>
-
-          {alerts.length === 0 && (
-            <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
-              <p className="text-sm text-emerald-700 font-medium">✅ Todo en orden</p>
-              <p className="text-xs text-emerald-600 mt-0.5">Sin alertas críticas activas.</p>
-            </div>
-          )}
-
-          {alerts.map((alert, i) => (
-            <div
-              key={i}
-              className={`p-3 rounded-xl border ${
-                alert.type === 'error'
-                  ? 'bg-red-50 border-red-100'
-                  : 'bg-amber-50 border-amber-100'
-              }`}
-            >
-              <div className="flex items-start gap-2">
-                <AlertCircle
-                  size={15}
-                  className={`mt-0.5 flex-shrink-0 ${alert.type === 'error' ? 'text-red-600' : 'text-amber-600'}`}
-                />
-                <div>
-                  <p className={`text-sm font-semibold ${alert.type === 'error' ? 'text-red-700' : 'text-amber-700'}`}>
-                    {alert.type === 'error' ? 'Acción Requerida' : 'Aviso'}
-                  </p>
-                  <p className={`text-xs mt-0.5 ${alert.type === 'error' ? 'text-red-600' : 'text-amber-600'}`}>
-                    {alert.message}
-                  </p>
+        {/* Expirando pronto */}
+        <div className="card">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-headline font-bold text-gray-800">Expiran pronto por país</h3>
+            <span className="text-xs text-gray-400 flex items-center gap-1">
+              <Clock size={11} />
+              Próximas 72h
+            </span>
+          </div>
+          <div className="space-y-3">
+            {COUNTRY_ORDER.map((pais) => {
+              const list = expiringByCountry[pais] || []
+              return (
+                <div key={pais}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-sm">{FLAGS[pais] || '🌎'}</span>
+                    <span className="text-xs font-semibold text-gray-700">
+                      {PAIS_NOMBRES[pais] || pais}
+                    </span>
+                    <span className="ml-auto text-xs font-bold text-gray-800">{list.length}</span>
+                  </div>
+                  {list.length === 0 ? (
+                    <p className="text-[11px] text-gray-300 pl-6">Sin promos por expirar</p>
+                  ) : (
+                    <ul className="space-y-0.5 pl-6">
+                      {list.slice(0, 3).map((d) => (
+                        <li key={d.id} className="flex items-center gap-2 text-[11px] text-gray-600">
+                          <TrendingUp size={9} className="text-amber-600 shrink-0" />
+                          <span className="truncate">{d.nombre_producto}</span>
+                          <span className="ml-auto text-amber-600 font-semibold">
+                            {formatDate(d.fecha_fin)}
+                          </span>
+                        </li>
+                      ))}
+                      {list.length > 3 && (
+                        <li className="text-[11px] text-gray-400 pl-3">
+                          + {list.length - 3} más...
+                        </li>
+                      )}
+                    </ul>
+                  )}
                 </div>
-              </div>
-              <button className={`mt-2 text-xs font-bold border-b ${
-                alert.type === 'error'
-                  ? 'text-red-700 border-red-300 hover:border-red-500'
-                  : 'text-amber-700 border-amber-300 hover:border-amber-500'
-              } transition-colors`}>
-                INVESTIGAR →
-              </button>
-            </div>
-          ))}
-
-          {/* Top promo insight */}
-          {topBrand && (
-            <div className="p-3 bg-gray-50 rounded-xl border border-gray-100">
-              <div className="flex items-center gap-2 mb-1">
-                <MessageSquare size={13} className="text-gray-500" />
-                <span className="text-xs font-semibold text-gray-600">Top Brand {paisNombre}</span>
-              </div>
-              <p className="text-sm text-gray-700 font-medium">
-                <span className="font-bold">{topBrand.name}</span> lidera con {topBrand.avg}% promedio de descuento.
-              </p>
-            </div>
-          )}
-
-          {/* Market Penetration */}
-          <div className="mt-2">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-1.5">
-                <MapPin size={13} className="text-gray-400" />
-                <span className="text-xs font-semibold text-gray-500">Market Penetration</span>
-              </div>
-              <span className="text-xs font-semibold text-gray-500">LATAM Region</span>
-            </div>
-            <div className="w-full h-16 bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl flex items-center justify-center">
-              <div className="flex gap-2">
-                {['CL', 'MX', 'CO', 'AR', 'BR'].map(p => {
-                  const count = data.filter(d => d.pais === p && getPromoStatus(d.fecha_inicio, d.fecha_fin) === 'activo').length
-                  return (
-                    <div key={p} className="text-center">
-                      <div
-                        className="w-6 h-6 rounded-full mx-auto mb-0.5 flex items-center justify-center"
-                        style={{ background: count > 0 ? '#0A192F' : '#e2e8f0' }}
-                      >
-                        <span className="text-[8px] font-bold" style={{ color: count > 0 ? 'white' : '#94a3b8' }}>{p}</span>
-                      </div>
-                      <span className="text-[9px] text-gray-400">{count}</span>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
+              )
+            })}
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+const VERDICT_LABELS = {
+  'active':           'Promoción activa',
+  'pct-mismatch':     '% no coincide',
+  'discount-mismatch':'% no coincide',
+  'tier-not-found':   'Falta opción de volumen',
+  'tier-mismatch':    'Precio de volumen no cuadra',
+  'missing':          'Promo no encontrada',
+  'out-of-stock':     'Producto agotado',
+  'no-url':           'Sin URL mapeada',
+  'guess-url':        'URL adivinada',
+  'page-error':       'Error de página',
+  'unknown':          'Sin datos',
+}
+
+function KpiCard({ icon, label, value, hint, tone = 'slate' }) {
+  const tones = {
+    primary: { bg: 'bg-white',       border: 'border-gray-200', value: 'text-gray-900',     icon: 'text-slate-700', hint: 'text-gray-400' },
+    emerald: { bg: 'bg-emerald-50',  border: 'border-emerald-200', value: 'text-emerald-700', icon: 'text-emerald-600', hint: 'text-emerald-700' },
+    red:     { bg: 'bg-red-50',      border: 'border-red-200',   value: 'text-red-700',      icon: 'text-red-600',   hint: 'text-red-600' },
+    slate:   { bg: 'bg-white',       border: 'border-gray-200', value: 'text-gray-900',     icon: 'text-slate-400', hint: 'text-gray-400' },
+  }
+  const t = tones[tone] || tones.slate
+  return (
+    <div className={`card ${t.bg}`} style={{ borderColor: undefined }}>
+      <div className="flex items-center gap-1.5 mb-1">
+        <span className={t.icon}>{icon}</span>
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest">{label}</p>
+      </div>
+      <p className={`text-3xl font-headline font-extrabold ${t.value}`}>{value}</p>
+      {hint && <p className={`text-xs mt-1 ${t.hint}`}>{hint}</p>}
     </div>
   )
 }

@@ -7,9 +7,11 @@
 //   {
 //     "<SKU>": {
 //       "url":        "https://www.lentesplus.com/lentes-de-contacto/...",
+//       "url_image":  "https://.../product.png",
 //       "slug":       "acuvue-oasys-1-day",
 //       "producto":   "Acuvue Oasys 1-Day",
 //       "fabricante": "Johnson & Johnson",
+//       "tipo":       "Lentes de contacto",
 //       "actualizado": "2026-04-16T00:00:00Z"
 //     },
 //     ...
@@ -90,15 +92,18 @@ export async function getMapping(sku) {
   return all[sku] || null
 }
 
-export async function upsertMapping(sku, { url, slug, producto, fabricante }) {
+export async function upsertMapping(sku, { url, slug, producto, fabricante, url_image, tipo }) {
   if (!sku) throw new Error('sku requerido')
   if (!url) throw new Error('url requerida')
   const all = await loadMappings()
+  const prev = all[sku] || {}
   all[sku] = {
     url,
-    slug:       slug || slugify(producto || ''),
-    producto:   producto || all[sku]?.producto || '',
-    fabricante: fabricante || all[sku]?.fabricante || '',
+    url_image:  url_image  !== undefined ? url_image  : (prev.url_image  || ''),
+    slug:       slug || prev.slug || slugify(producto || ''),
+    producto:   producto   || prev.producto   || '',
+    fabricante: fabricante || prev.fabricante || '',
+    tipo:       tipo       !== undefined ? tipo : (prev.tipo || ''),
     actualizado: new Date().toISOString(),
   }
   await saveMappings(all)
@@ -109,11 +114,14 @@ export async function bulkUpsert(entries = []) {
   const all = await loadMappings()
   for (const e of entries) {
     if (!e.sku || !e.url) continue
+    const prev = all[e.sku] || {}
     all[e.sku] = {
       url:        e.url,
-      slug:       e.slug || slugify(e.producto || ''),
-      producto:   e.producto || all[e.sku]?.producto || '',
-      fabricante: e.fabricante || all[e.sku]?.fabricante || '',
+      url_image:  e.url_image  !== undefined ? e.url_image  : (prev.url_image  || ''),
+      slug:       e.slug || prev.slug || slugify(e.producto || ''),
+      producto:   e.producto   || prev.producto   || '',
+      fabricante: e.fabricante || prev.fabricante || '',
+      tipo:       e.tipo       !== undefined ? e.tipo : (prev.tipo || ''),
       actualizado: new Date().toISOString(),
     }
   }

@@ -1,11 +1,18 @@
 import { getPromoStatus, isExpiringTomorrow } from './dateUtils'
 
 export const filterData = (data, filters) => {
+  const tipoProducto = filters.tipo_producto && filters.tipo_producto !== 'Todos' ? filters.tipo_producto : null
+  const campana      = filters.tipo_campana  && filters.tipo_campana  !== 'Todos' ? String(filters.tipo_campana).toLowerCase() : null
+  const sku          = filters.sku           ? String(filters.sku).trim().toLowerCase() : null
+
   return data.filter(item => {
     if (filters.pais && filters.pais !== 'Todos' && item.pais !== filters.pais) return false
     if (filters.fabricante && filters.fabricante !== 'Todos' && item.fabricante !== filters.fabricante) return false
     if (filters.tipo_uso && filters.tipo_uso !== 'Todos' && item.tipo_uso !== filters.tipo_uso) return false
     if (filters.afeccion && filters.afeccion !== 'Todos' && item.afeccion !== filters.afeccion) return false
+    if (tipoProducto && item.tipo_producto !== tipoProducto) return false
+    if (campana && !(item.tipo_campana || '').toLowerCase().includes(campana)) return false
+    if (sku && !(item.sku || '').toLowerCase().includes(sku)) return false
     if (filters.soloActivos) {
       const status = getPromoStatus(item.fecha_inicio, item.fecha_fin)
       if (status !== 'activo' && status !== 'expira-pronto') return false
@@ -69,8 +76,35 @@ export const getActiveCount = (data) => {
 export const hasBannerCopy = (text) => text?.toLowerCase().includes('banner')
 export const hasWhatsApp = (text) => text?.toLowerCase().includes('whatsapp')
 
+// Normaliza la columna "Tipo Promo" del CSV a uno de los tags que entiende
+// el scraper del backend. Aceptamos acentos, mayúsculas y varias variantes
+// del nombre de columna por si el CSV cambia de encabezado.
+//
+// Devuelve: 'precio-tachado' | 'tier-price' | 'obsequios' | 'pack' | ''
+export const normalizeTipoPromo = (raw) => {
+  if (!raw) return ''
+  const s = String(raw)
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[_\-]+/g, ' ')
+    .trim()
+  if (/precio\s*tachado/.test(s))  return 'precio-tachado'
+  if (/tier\s*price/.test(s))      return 'tier-price'
+  if (/obsequio/.test(s))          return 'obsequios'
+  if (/pack/.test(s))              return 'pack'
+  return ''
+}
+
 // Parse CSV row from Google Sheets into app format
 export const parseCSVRow = (row, index) => {
+  // La columna "Tipo Promo" es nueva: el usuario puede haberla nombrado de
+  // varias maneras, así que probamos alternativas antes de rendirnos.
+  const tipoPromoRaw =
+    row['Tipo Promo']    || row['Tipo promo']  ||
+    row['Tipo de Promo'] || row['Tipo de promo'] ||
+    row['Promo Type']    || row['Promo type']  ||
+    ''
+
   return {
     id: index + 1,
     fecha_inicio: row['Date Start'] || '',
@@ -89,6 +123,13 @@ export const parseCSVRow = (row, index) => {
     descuento_marca: parseFloat(row['Descuento marca']) || 0,
     descuento_propio: parseFloat(row['Descuento propio']) || 0,
     total_descuento_colP: Math.round((parseFloat(row['Total descuentos']) || 0) * 100),
+    // ── Nuevo: tipo de promo (tag del CSV) ────────────────────────────────
+    // Valores normalizados:
+    //   'precio-tachado' → descuento unitario (verificable con precio tachado)
+    //   'tier-price' | 'obsequios' | 'pack' → requieren simular compra y
+    //                                          leer el resumen del carrito.
+    tipo_promo_raw: tipoPromoRaw || '',
+    tipo_promo:     normalizeTipoPromo(tipoPromoRaw),
   }
 }
 

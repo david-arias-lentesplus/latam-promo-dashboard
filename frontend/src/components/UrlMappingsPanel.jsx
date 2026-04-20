@@ -14,10 +14,11 @@
 // ============================================================================
 
 import { useEffect, useMemo, useState } from 'react'
-import { X, Search, Trash2, Save, Plus, AlertTriangle, Link2, ExternalLink, RefreshCw } from 'lucide-react'
+import { X, Search, Trash2, Save, Plus, AlertTriangle, Link2, ExternalLink, RefreshCw, Image as ImageIcon } from 'lucide-react'
 import { listUrlMappings, upsertUrlMapping, deleteUrlMapping } from '../utils/scraper'
+import ProductImage from './ProductImage'
 
-const empty = { sku: '', url: '', producto: '', fabricante: '', slug: '' }
+const empty = { sku: '', url: '', url_image: '', producto: '', fabricante: '', slug: '' }
 
 export default function UrlMappingsPanel({ onClose, rows = [] }) {
   const [items, setItems] = useState([])
@@ -74,6 +75,7 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
         producto: map?.producto || info.producto,
         fabricante: map?.fabricante || info.fabricante,
         url: map?.url || '',
+        url_image: map?.url_image || '',
         slug: map?.slug || '',
         actualizado: map?.actualizado || null,
         mapped: !!map,
@@ -99,7 +101,8 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
         u.sku?.toLowerCase().includes(q) ||
         u.producto?.toLowerCase().includes(q) ||
         u.fabricante?.toLowerCase().includes(q) ||
-        u.url?.toLowerCase().includes(q)
+        u.url?.toLowerCase().includes(q) ||
+        u.url_image?.toLowerCase().includes(q)
       )
     })
   }, [universe, filter, search])
@@ -115,6 +118,7 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
     try {
       const payload = {
         url: patch.url ?? row.url,
+        url_image: patch.url_image ?? row.url_image,
         slug: patch.slug ?? row.slug,
         producto: patch.producto ?? row.producto,
         fabricante: patch.fabricante ?? row.fabricante,
@@ -264,18 +268,18 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
               value={draft.url}
               onChange={(e) => setDraft({ ...draft, url: e.target.value })}
               placeholder="https://www.lentesplus.com/lentes-de-contacto/..."
-              className="col-span-5 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="col-span-4 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
+            <input
+              value={draft.url_image}
+              onChange={(e) => setDraft({ ...draft, url_image: e.target.value })}
+              placeholder="URL de la imagen"
+              className="col-span-3 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             <input
               value={draft.producto}
               onChange={(e) => setDraft({ ...draft, producto: e.target.value })}
               placeholder="Producto"
-              className="col-span-2 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-            <input
-              value={draft.fabricante}
-              onChange={(e) => setDraft({ ...draft, fabricante: e.target.value })}
-              placeholder="Fabricante"
               className="col-span-2 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             <button
@@ -286,6 +290,12 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
               <Plus size={12} />
               Add
             </button>
+            <input
+              value={draft.fabricante}
+              onChange={(e) => setDraft({ ...draft, fabricante: e.target.value })}
+              placeholder="Fabricante"
+              className="col-span-12 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
           </div>
         </div>
       </div>
@@ -296,19 +306,29 @@ export default function UrlMappingsPanel({ onClose, rows = [] }) {
 function UrlRow({ row, disabled, onSave, onDelete }) {
   const [editing, setEditing] = useState(false)
   const [url, setUrl] = useState(row.url || '')
+  const [urlImage, setUrlImage] = useState(row.url_image || '')
 
   // Si la fila se actualiza desde fuera (otra fila guardada), sincronizar.
   useEffect(() => { setUrl(row.url || '') }, [row.url])
+  useEffect(() => { setUrlImage(row.url_image || '') }, [row.url_image])
 
   return (
     <div
-      className={`flex items-center gap-3 px-3 py-2 rounded-lg border ${
+      className={`flex items-start gap-3 px-3 py-2 rounded-lg border ${
         row.mapped
           ? 'bg-white border-gray-200'
           : 'bg-amber-50 border-amber-200'
       }`}
     >
-      <div className="w-32 shrink-0">
+      {/* Thumbnail */}
+      <ProductImage
+        src={row.url_image}
+        alt={row.producto || row.sku}
+        size="sm"
+        rounded="md"
+      />
+
+      <div className="w-28 shrink-0 pt-1">
         <p className="text-xs font-mono font-semibold text-gray-800 truncate" title={row.sku}>
           {row.sku}
         </p>
@@ -316,28 +336,42 @@ function UrlRow({ row, disabled, onSave, onDelete }) {
           <p className="text-[10px] text-gray-400 italic">no en CSV actual</p>
         )}
       </div>
-      <div className="w-48 shrink-0 min-w-0">
+      <div className="w-44 shrink-0 min-w-0 pt-1">
         <p className="text-xs font-semibold text-gray-700 truncate" title={row.producto}>
           {row.producto || <span className="text-gray-300 italic">sin nombre</span>}
         </p>
         <p className="text-[10px] text-gray-400 truncate">{row.fabricante}</p>
       </div>
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 space-y-1 pt-1">
         {editing ? (
-          <input
-            autoFocus
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://www.lentesplus.com/lentes-de-contacto/..."
-            className="w-full px-2 py-1 text-xs bg-white border border-blue-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-200"
-          />
+          <>
+            <input
+              autoFocus
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="URL del producto: https://www.lentesplus.com/..."
+              className="w-full px-2 py-1 text-xs bg-white border border-blue-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-200"
+            />
+            <input
+              value={urlImage}
+              onChange={(e) => setUrlImage(e.target.value)}
+              placeholder="URL de la imagen del producto"
+              className="w-full px-2 py-1 text-xs bg-white border border-blue-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-200"
+            />
+          </>
         ) : (
-          <p className="text-xs text-gray-600 truncate" title={row.url}>
-            {row.url || <span className="text-amber-600 italic">sin URL</span>}
-          </p>
+          <>
+            <p className="text-xs text-gray-600 truncate" title={row.url}>
+              {row.url || <span className="text-amber-600 italic">sin URL</span>}
+            </p>
+            <p className="text-[10px] text-gray-400 truncate flex items-center gap-1" title={row.url_image}>
+              <ImageIcon size={10} />
+              {row.url_image || <span className="italic text-gray-300">sin imagen</span>}
+            </p>
+          </>
         )}
       </div>
-      <div className="flex items-center gap-1 shrink-0">
+      <div className="flex items-center gap-1 shrink-0 pt-1">
         {row.url && !editing && (
           <a
             href={row.url}
@@ -352,14 +386,14 @@ function UrlRow({ row, disabled, onSave, onDelete }) {
         {editing ? (
           <>
             <button
-              onClick={() => { onSave({ url }); setEditing(false) }}
+              onClick={() => { onSave({ url, url_image: urlImage }); setEditing(false) }}
               disabled={disabled}
               className="flex items-center gap-1 px-2 py-1 text-[10px] font-semibold text-white bg-emerald-600 rounded hover:bg-emerald-700"
             >
               <Save size={10} /> Guardar
             </button>
             <button
-              onClick={() => { setUrl(row.url || ''); setEditing(false) }}
+              onClick={() => { setUrl(row.url || ''); setUrlImage(row.url_image || ''); setEditing(false) }}
               className="px-2 py-1 text-[10px] font-medium text-gray-500 hover:text-gray-800"
             >
               Cancelar

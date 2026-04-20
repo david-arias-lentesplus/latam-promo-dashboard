@@ -1,10 +1,31 @@
+import { useState } from 'react'
 import { Bell, RefreshCw, Wifi, WifiOff } from 'lucide-react'
 import { getAlerts } from '../utils/filterUtils'
+
+const SOURCE_LABEL = {
+  drive:   'Drive CSV',
+  backend: 'Backend CSV',
+  live:    'Google Sheets',
+  local:   'Local CSV',
+  mock:    'Demo Data',
+}
 
 export default function Header({ data, source, lastUpdated, onRefresh }) {
   const alerts = getAlerts(data)
   const expiringAlert = alerts.find(a => a.type === 'warning')
   const errorAlert = alerts.find(a => a.type === 'error')
+  const [refreshing, setRefreshing] = useState(false)
+
+  const handleRefresh = async () => {
+    if (!onRefresh || refreshing) return
+    setRefreshing(true)
+    try {
+      await onRefresh()
+    } finally {
+      // breve delay para que el spinner se vea
+      setTimeout(() => setRefreshing(false), 400)
+    }
+  }
 
   return (
     <header
@@ -17,16 +38,17 @@ export default function Header({ data, source, lastUpdated, onRefresh }) {
           source !== 'mock' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
         }`}>
           {source !== 'mock' ? <Wifi size={11} /> : <WifiOff size={11} />}
-          <span>{source === 'live' ? 'Live Data' : source === 'local' ? 'Local CSV' : 'Demo Data'}</span>
+          <span>{SOURCE_LABEL[source] || 'Data'}</span>
         </div>
 
-        {/* Refresh */}
+        {/* Refresh — al hacer click re-descarga el CSV original (Drive) */}
         <button
-          onClick={onRefresh}
-          className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-          title="Actualizar datos"
+          onClick={handleRefresh}
+          disabled={refreshing}
+          className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+          title="Actualizar datos desde el Drive original"
         >
-          <RefreshCw size={14} />
+          <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
         </button>
 
         {/* Alerts */}

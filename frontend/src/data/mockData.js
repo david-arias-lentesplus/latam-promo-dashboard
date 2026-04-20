@@ -186,7 +186,9 @@ export const mockData = [
   },
 ]
 
-export const PAISES = ['Todos', 'CL', 'MX', 'CO', 'AR', 'BR']
+// Brazil no está en el dataset actual — lo ocultamos del selector.
+// `PAIS_NOMBRES` sí conserva BR por si algún registro histórico aún lo trae.
+export const PAISES = ['Todos', 'CL', 'MX', 'CO', 'AR']
 export const PAIS_NOMBRES = { CL: 'Chile', MX: 'México', CO: 'Colombia', AR: 'Argentina', BR: 'Brazil', Todos: 'LATAM' }
 // Nombres EXACTOS como aparecen en la columna "Fabricante" del CSV
 // (no los abreviamos, o el filtro no matchea).
