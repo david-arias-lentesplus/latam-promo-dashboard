@@ -122,10 +122,70 @@ export async function runScrape(rows, { mode = 'mock', onProgress, signal } = {}
   if (!Array.isArray(rows) || rows.length === 0) return []
 
   if (mode === 'remote') {
-    // El backend procesa todo el batch y vuelve con el array completo.
-    // Mostramos progreso "burst" 0 → 100 al terminar (o lo iremos mejorando
-    // si añadimos SSE más adelante).
+    // El backend procesa todo el batch con un POST bloqueante, pero emite
+    // eventos `row-fetched` al log (scrapeLog en memoria) a medida que cada
+    // producto se completa. Para dar progreso en vivo, polleamos
+    // /api/scrap/log en paralelo y contamos los row-fetched de nuestro
+    // batch (identificado por el timestamp de inicio, así no confundimos
+    // eventos de batches anteriores).
+    //
+    // Cuando el POST resuelve, el poller se detiene y se mandan
+    // onProgress(N, N, item) por cada resultado final.
+    const startedAt = Date.now()
     onProgress?.(0, rows.length, null)
+
+    let batchId = null
+    let stopPoller = false
+
+    // Poller — se detiene solo cuando el POST termina o el AbortSignal
+    // pide cancelación.
+    const pollLog = async () => {
+      while (!stopPoller) {
+        try {
+          const r = await fetch('/api/scrap/log', { cache: 'no-store', signal })
+          if (r.ok) {
+            const j = await r.json()
+            const entries = Array.isArray(j.entries) ? j.entries : []
+
+            // Primero ubicamos el batch-start correspondiente a ESTA corrida.
+            // Es el último batch-start cuyo timestamp sea >= startedAt.
+            if (!batchId) {
+              for (let i = entries.length - 1; i >= 0; i--) {
+                const e = entries[i]
+                if (e.event === 'batch-start' && new Date(e.ts).getTime() >= startedAt - 500) {
+                  batchId = e.batchId
+                  break
+                }
+              }
+            }
+
+            if (batchId) {
+              let done = 0
+              for (const e of entries) {
+                if (e.event === 'row-fetched' && e.batchId === batchId) {
+                  if (Number.isFinite(e.done)) {
+                    done = Math.max(done, e.done)
+                  } else {
+                    done += 1
+                  }
+                }
+              }
+              if (done > 0) {
+                onProgress?.(Math.min(done, rows.length), rows.length, null)
+              }
+            }
+          }
+        } catch (err) {
+          if (err?.name === 'AbortError') return
+          // log fetch failed → silencioso, siguiente tick intenta de nuevo
+        }
+        // Espera 1s entre polls (corto para que el %se mueva rápido).
+        await new Promise((res) => setTimeout(res, 1000))
+      }
+    }
+
+    const pollerPromise = pollLog()
+
     let resp
     try {
       resp = await fetch('/api/scrap/run', {
@@ -135,10 +195,16 @@ export async function runScrape(rows, { mode = 'mock', onProgress, signal } = {}
         signal,
       })
     } catch (err) {
+      stopPoller = true
+      await pollerPromise.catch(() => {})
       // Backend caído → degradamos a mock con una nota visible.
       console.warn('[scraper] backend no disponible, usando mock', err)
       return runScrape(rows, { mode: 'mock', onProgress, signal })
+    } finally {
+      stopPoller = true
     }
+
+    await pollerPromise.catch(() => {})
 
     if (!resp.ok) {
       console.warn('[scraper] backend respondió', resp.status, '- fallback mock')
@@ -149,7 +215,7 @@ export async function runScrape(rows, { mode = 'mock', onProgress, signal } = {}
     const items = Array.isArray(data.results) ? data.results : []
     const normalized = items.map(normalizeBackendResult)
 
-    // Avisamos progreso al final (no tenemos streaming todavía).
+    // Progreso final con datos ricos (cada v).
     normalized.forEach((v, i) => onProgress?.(i + 1, normalized.length, v))
     return normalized
   }
@@ -181,6 +247,23 @@ export async function scrapSingleRow(row) {
     console.warn('[scraper] single fallback mock', err)
     return mockSingle(row, 0)
   }
+}
+
+// ─── Debug paso-a-paso (un solo SKU) ───────────────────────────────────────
+// Devuelve { sku, url, events, snapshots, scrape, verdict, cart, elapsedMs }
+// para alimentar el ScrapeDebugPanel. NO cae a mock — el endpoint requiere
+// el backend Playwright corriendo.
+export async function scrapDebugRow(row) {
+  const r = await fetch('/api/scrap/debug', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ row }),
+  })
+  if (!r.ok) {
+    const text = await r.text().catch(() => '')
+    throw new Error(`backend ${r.status}: ${text || r.statusText}`)
+  }
+  return r.json()
 }
 
 // ─── Scrape log (backend) ──────────────────────────────────────────────────
@@ -219,16 +302,41 @@ export const summarize = (results = []) => {
   const counts = {}
   let discrepancias = 0
   let alerts = 0
+  let ok = 0
+  let warnings = 0
+  let errors = 0
+  let mismatches = 0
+  let cartFlowTotal = 0
+  let cartFlowOk = 0
   for (const r of results) {
     const k = r.verdict || r.legacyVerdict || 'unknown'
     counts[k] = (counts[k] || 0) + 1
     if (isDiscrepancy(r)) discrepancias++
     if (r.severity === 'error' || r.severity === 'warn') alerts++
+    if (r.severity === 'ok') ok++
+    else if (r.severity === 'warn')  warnings++
+    else if (r.severity === 'error') errors++
+    if (k === 'pct-mismatch' || k === 'discount-mismatch' || k === 'tier-mismatch') mismatches++
+    // Flujo de carrito — detectable por el verdict (active sólo se emite para
+    // tier-price/obsequios/pack) o por el tag tipoPromo en expectedRule.
+    const isCart =
+      (r.expectedRule?.tipoPromo && ['tier-price', 'obsequios', 'pack'].includes(r.expectedRule.tipoPromo))
+      || !!(r.observed?.cart)
+    if (isCart) {
+      cartFlowTotal++
+      if (r.severity === 'ok') cartFlowOk++
+    }
   }
   return {
     total: results.length,
     discrepancias,
     alerts,
+    ok,
+    warnings,
+    errors,
+    mismatches,
+    cartFlowTotal,
+    cartFlowOk,
     counts,
   }
 }

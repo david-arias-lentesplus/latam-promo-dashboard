@@ -33,6 +33,23 @@ const VERDICT_LABEL = {
   'unknown':          'Sin datos',
 }
 
+// Etiqueta legible para cada evento del flujo de carrito (Tier Price, Pack,
+// Obsequios). Sirve para que el usuario distinga los pasos del proceso en
+// el drawer de log.
+const EVENT_LABEL = {
+  'cart-flow-start':   'Carrito · inicio',
+  'cart-prescription': 'Carrito · receta',
+  'cart-qty':          'Carrito · cantidad',
+  'cart-add-button':   'Carrito · botón',
+  'cart-added':        'Carrito · agregado',
+  'cart-navigated':    'Carrito · navegación',
+  'cart-summary':      'Carrito · detalle del pedido',
+  'cart-flow-end':     'Carrito · fin',
+}
+
+const fmtMoney = (n) =>
+  Number.isFinite(n) ? `$${Math.round(n).toLocaleString('es-CO')}` : '—'
+
 const fmtTs = (iso) => {
   try {
     const d = new Date(iso)
@@ -165,7 +182,7 @@ export default function ScrapeLogPanel({ onClose }) {
                   <div className="flex items-center gap-2">
                     <Icon size={12} className="shrink-0" />
                     <span className="font-bold uppercase tracking-wider text-[10px] opacity-80">
-                      {e.event}
+                      {EVENT_LABEL[e.event] || e.event}
                     </span>
                     {e.verdict && (
                       <span className="text-[10px] font-semibold bg-white/70 px-1.5 py-0.5 rounded">
@@ -174,6 +191,55 @@ export default function ScrapeLogPanel({ onClose }) {
                     )}
                     <span className="ml-auto text-[10px] opacity-60 font-mono">{fmtTs(e.ts)}</span>
                   </div>
+
+                  {/* Detalle del pedido — resumen del carrito */}
+                  {e.event === 'cart-summary' &&
+                    (e.subtotal != null || e.discount != null || e.tax != null || e.total != null) && (
+                    <div className="mt-1 grid grid-cols-4 gap-1 text-[10px] font-mono bg-white/60 rounded p-1.5">
+                      <div>
+                        <div className="opacity-60">Subtotal</div>
+                        <div className="font-semibold">{fmtMoney(e.subtotal)}</div>
+                      </div>
+                      <div>
+                        <div className="opacity-60">Descuento</div>
+                        <div className="font-semibold">{fmtMoney(e.discount)}</div>
+                      </div>
+                      <div>
+                        <div className="opacity-60">Impuesto</div>
+                        <div className="font-semibold">{fmtMoney(e.tax)}</div>
+                      </div>
+                      <div>
+                        <div className="opacity-60">Total</div>
+                        <div className="font-semibold">{fmtMoney(e.total)}</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Si el resumen NO se pudo parsear, mostramos el dump
+                      crudo del bloque del DOM para depurar selectores. */}
+                  {e.event === 'cart-summary' &&
+                    e.subtotal == null && e.total == null &&
+                    (e.debugSummaryText || (Array.isArray(e.rawLines) && e.rawLines.length > 0)) && (
+                    <div className="mt-1 bg-white/70 rounded p-1.5">
+                      <div className="text-[10px] font-bold opacity-70 mb-0.5">
+                        DOM crudo del resumen (debug)
+                      </div>
+                      {e.pageTitle && (
+                        <div className="text-[10px] opacity-60 mb-0.5">
+                          {e.pageTitle}
+                        </div>
+                      )}
+                      {Array.isArray(e.rawLines) && e.rawLines.length > 0 ? (
+                        <ul className="text-[10px] font-mono opacity-90 space-y-0.5 max-h-32 overflow-y-auto">
+                          {e.rawLines.slice(0, 10).map((l, li) => <li key={li}>{l}</li>)}
+                        </ul>
+                      ) : (
+                        <pre className="text-[10px] font-mono whitespace-pre-wrap break-words opacity-90 max-h-32 overflow-y-auto">
+                          {e.debugSummaryText}
+                        </pre>
+                      )}
+                    </div>
+                  )}
 
                   {/* Primera línea de datos relevantes */}
                   {(e.sku || e.nombre || e.url) && (

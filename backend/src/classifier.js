@@ -100,11 +100,47 @@ const normTipoPromo = (raw) => {
   return ''
 }
 
+// Inferencia defensiva: si el frontend no normalizó tipo_promo (porque el
+// CSV no trae la columna explícita), lo deducimos de "Promocion marca",
+// qty_max y descuento_marca. Mismo orden de prioridad que el frontend.
+export const inferTipoPromoFromRow = (row) => {
+  if (!row || typeof row !== 'object') return ''
+  const promocion = String(row.promocion_marca || row['Promocion marca'] || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[_\-]+/g, ' ')
+    .trim()
+
+  if (/lleve\s*\d+\s*(y\s*)?pague\s*\d+/.test(promocion))  return 'tier-price'
+  if (/pague\s*\d+\s*(y\s*)?lleve\s*\d+/.test(promocion))  return 'tier-price'
+  if (/\b\d+\s*\+\s*\d+\b/.test(promocion))                return 'tier-price'
+  if (/obsequio|regalo/.test(promocion))                   return 'obsequios'
+  if (/\bpack\b/.test(promocion))                          return 'pack'
+
+  const q = Number(row.qty_max ?? row['Qty Max promo'])
+  if (Number.isFinite(q) && q > 1)                         return 'tier-price'
+
+  const d = Number(row.descuento_marca ?? row['Descuento marca'])
+  if (Number.isFinite(d) && d > 0)                         return 'precio-tachado'
+
+  return ''
+}
+
+// Devuelve el tipo de promo definitivo: prefiere lo que vino normalizado
+// del frontend, y si no hay nada, infiere desde la fila completa.
+export const resolveTipoPromo = (row) => {
+  const explicit = normTipoPromo(row?.tipo_promo || row?.tipo_promo_raw)
+  if (explicit) return explicit
+  return inferTipoPromoFromRow(row)
+}
+
 const needsCartFlow = (t) => t === 'tier-price' || t === 'obsequios' || t === 'pack'
 
 export function classify({ row, scrape, urlInfo }) {
   const rule = parsePromo(row)
-  const tipoPromo = normTipoPromo(row.tipo_promo || row.tipo_promo_raw)
+  // Si el frontend no envió tipo_promo normalizado (porque el CSV no tiene
+  // la columna "Tipo Promo"), lo inferimos desde promocion_marca/qty_max.
+  const tipoPromo = resolveTipoPromo(row)
   const expected = {
     sku:              row.sku,
     nombre:           row.nombre_producto,
@@ -277,37 +313,69 @@ function verifyCart(rule, row, expected, observed) {
   }
 
   // ── 4. Comparaciones numéricas ──────────────────────────────────────────
-  //     basePerBox = priceNow de la ficha (antes de aplicar promo). Si el
-  //     scraper no pudo leerlo, caemos al subtotal/qty como referencia.
+  //     Base de cálculo (en orden de preferencia):
+  //       1. lineItemSubtotal — suma de los span.product-price de cada línea
+  //          de la página del carrito (ya ES "precio × qty", sin IVA).
+  //          Es lo que se MUESTRA al usuario bajo "precio del producto".
+  //       2. priceNow × qtyTarget — precio de la PDP multiplicado por la qty
+  //          configurada.
+  //       3. s.subtotal — último recurso, puede incluir IVA.
+  //
+  //     La regla clave que pidió David:
+  //       subtotalSinIva = lineItemSubtotal
+  //       expectedDiscount = lineItemSubtotal × % / 100
+  //       pctObservado     = observedDiscount / lineItemSubtotal × 100
+  const subtotalForPctCalc = Number.isFinite(s.lineItemSubtotal)
+    ? s.lineItemSubtotal
+    : Number.isFinite(observed.priceNow) && qtyTarget
+      ? observed.priceNow * qtyTarget
+      : s.subtotal
+
+  // basePerBox = precio por caja (sólo para display/diagnóstico).
   const basePerBox =
-    Number.isFinite(observed.priceNow)
-      ? observed.priceNow
-      : (Number.isFinite(s.subtotal) && qtyTarget ? s.subtotal / qtyTarget : null)
+    Number.isFinite(s.lineItemUnitPrice)
+      ? s.lineItemUnitPrice
+      : Number.isFinite(observed.priceNow)
+        ? observed.priceNow
+        : (Number.isFinite(subtotalForPctCalc) && qtyTarget ? subtotalForPctCalc / qtyTarget : null)
 
-  observed.expectedQty      = qtyTarget
-  observed.basePerBox       = round2(basePerBox)
-  observed.observedSubtotal = round2(s.subtotal)
-  observed.observedDiscount = round2(s.discount)
-  observed.observedTax      = round2(s.tax)
-  observed.observedTotal    = round2(s.total)
+  observed.expectedQty       = qtyTarget
+  observed.basePerBox        = round2(basePerBox)
+  observed.observedSubtotal  = round2(s.subtotal)
+  observed.observedDiscount  = round2(s.discount)
+  observed.observedTax       = round2(s.tax)
+  observed.observedTotal     = round2(s.total)
+  observed.lineItemSubtotal  = round2(s.lineItemSubtotal)
+  observed.lineItemUnitPrice = round2(s.lineItemUnitPrice)
+  observed.subtotalForPctCalc = round2(subtotalForPctCalc)
 
-  // Subtotal esperado = precioUnitario × cantidad
+  // % de descuento real según el cálculo pedido:
+  //   pctReal = (discount / subtotalSinIva) * 100
+  if (Number.isFinite(s.discount) && Number.isFinite(subtotalForPctCalc) && subtotalForPctCalc > 0) {
+    observed.observedPct = round2((s.discount / subtotalForPctCalc) * 100)
+  }
+
+  // Subtotal esperado = precioUnitario × cantidad. Comparamos contra el
+  // subtotal "sin IVA" (lineItemSubtotal) cuando está disponible.
   let subtotalOk = true
-  if (Number.isFinite(basePerBox) && Number.isFinite(s.subtotal)) {
+  if (Number.isFinite(basePerBox)) {
     const expectedSubtotal = basePerBox * qtyTarget
     observed.expectedSubtotal = round2(expectedSubtotal)
-    const rel = Math.abs(s.subtotal - expectedSubtotal) / expectedSubtotal
-    if (expectedSubtotal > 0 && rel > TOLERANCE_MONEY) {
-      subtotalOk = false
-      reasons.push(msg.cartSubtotalDiff(s.subtotal, expectedSubtotal))
+    const toCompare = Number.isFinite(s.lineItemSubtotal) ? s.lineItemSubtotal : s.subtotal
+    if (Number.isFinite(toCompare) && expectedSubtotal > 0) {
+      const rel = Math.abs(toCompare - expectedSubtotal) / expectedSubtotal
+      if (rel > TOLERANCE_MONEY) {
+        subtotalOk = false
+        reasons.push(msg.cartSubtotalDiff(toCompare, expectedSubtotal))
+      }
     }
   }
 
-  // Descuento esperado (en $) = subtotal × % esperado
+  // Descuento esperado (en $) = subtotalSinIva × % esperado.
   let discountOk = true
   const expectedPct = Number.isFinite(expected.descuentoPct) ? expected.descuentoPct : null
-  if (expectedPct != null && Number.isFinite(s.subtotal)) {
-    const expectedDiscount = (s.subtotal * expectedPct) / 100
+  if (expectedPct != null && Number.isFinite(subtotalForPctCalc)) {
+    const expectedDiscount = (subtotalForPctCalc * expectedPct) / 100
     observed.expectedDiscount = round2(expectedDiscount)
     if (!Number.isFinite(s.discount) || s.discount === 0) {
       if (expectedDiscount > 0) {

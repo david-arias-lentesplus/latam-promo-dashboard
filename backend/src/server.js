@@ -19,9 +19,9 @@
 import express from 'express'
 import cors from 'cors'
 import config from './config.js'
-import { scrapeMany, scrapeSingle, closeBrowser } from './scraper.js'
+import { scrapeMany, scrapeSingle, closeBrowser, DEBUG_DIR, clearDebugDir } from './scraper.js'
 import { scrapeManyMock, scrapeSingleMock } from './mockScraper.js'
-import { classify, summarize } from './classifier.js'
+import { classify, summarize, resolveTipoPromo } from './classifier.js'
 import { parsePromo } from './promoParser.js'
 import {
   resolveURL,
@@ -35,6 +35,10 @@ import {
 const app = express()
 app.use(cors({ origin: config.corsOrigin, credentials: false }))
 app.use(express.json({ limit: '5mb' }))
+
+// Servimos los screenshots del flujo de carrito como estáticos para que el
+// frontend pueda mostrarlos como "evidencia visual" en el log.
+app.use('/debug/cart', express.static(DEBUG_DIR, { maxAge: 0 }))
 
 // ──────────────────────────────────────────────────────────────────────────
 // Log en memoria — últimos N eventos del scrape. Se devuelve al front junto
@@ -66,6 +70,129 @@ const summaryForRow = ({ row, urlInfo, scrape, verdict }) => ({
   severity:     verdict?.severity || 'warn',
   reasons:      verdict?.reasons || [],
 })
+
+// ──────────────────────────────────────────────────────────────────────────
+// Formateador del log para los eventos del flujo de carrito. Cada etapa se
+// traduce en una entrada comprensible en el drawer de "Log del Scrap" con
+// nivel adecuado (ok/warn/error) y los datos relevantes.
+//
+// Objetivo: el usuario tiene que poder ver, sin abrir DevTools, qué datos
+// trajo el scrap del detalle del pedido (subtotal/descuento/impuesto/total).
+// ──────────────────────────────────────────────────────────────────────────
+const fmtMoney = (n) => (Number.isFinite(n) ? `$${Math.round(n).toLocaleString('es-CO')}` : '—')
+
+const logCartEvent = (batchId, stage, payload = {}) => {
+  const base = {
+    batchId,
+    stage,
+    sku:    payload.sku || null,
+    nombre: payload.nombre_producto || null,
+    url:    payload.url || null,
+  }
+  switch (stage) {
+    case 'cart-flow-start':
+      return logEvent('info', 'cart-flow-start', {
+        ...base,
+        message: `Iniciando flujo de carrito (qty objetivo: ${payload.qtyTarget}).`,
+      })
+    case 'cart-prescription':
+      return logEvent('info', 'cart-prescription', {
+        ...base,
+        message:
+          `Receta — rellenados: ${(payload.filled || []).join(', ') || '—'} · ` +
+          `omitidos: ${(payload.skipped || []).join(', ') || '—'}` +
+          (payload.failed?.length ? ` · fallaron: ${payload.failed.join(', ')}` : ''),
+      })
+    case 'cart-qty':
+      return logEvent(payload.ok ? 'ok' : 'warn', 'cart-qty', {
+        ...base,
+        message:
+          `Cantidad objetivo ${payload.qtyTarget} → logrado ${payload.qtyAchieved ?? '—'} ` +
+          `(via ${payload.via || 'n/a'}${payload.clicks != null ? `, ${payload.clicks} clicks` : ''}).`,
+      })
+    case 'cart-add-button':
+      return logEvent(payload.found ? 'info' : 'warn', 'cart-add-button', {
+        ...base,
+        message: payload.found
+          ? `Botón "Agregar al carrito" localizado${payload.text ? ` ("${payload.text}")` : ''}.`
+          : 'No se encontró el botón "Agregar al carrito".',
+      })
+    case 'cart-added':
+      return logEvent(payload.ok ? 'ok' : 'error', 'cart-added', {
+        ...base,
+        message: payload.ok
+          ? 'Producto agregado al carrito.'
+          : `No se pudo agregar al carrito: ${payload.error || 'error desconocido'}.`,
+      })
+    case 'cart-mutation':
+      return logEvent(payload.status && payload.status < 400 ? 'ok' : 'warn', 'cart-mutation', {
+        ...base,
+        message: payload.status
+          ? `Mutación GraphQL confirmada (HTTP ${payload.status}).`
+          : `Mutación GraphQL NO detectada: ${payload.note || 'timeout'}.`,
+        url: payload.url || base.url,
+      })
+    case 'cart-snapshot':
+      return logEvent(payload.error ? 'warn' : 'info', 'cart-snapshot', {
+        ...base,
+        message: payload.error
+          ? `Fallo al tomar screenshot (${payload.label}): ${payload.error}.`
+          : `Screenshot de debug: ${payload.label} → /debug/cart/${payload.file}`,
+        snapshotFile: payload.file || null,
+        snapshotLabel: payload.label,
+      })
+    case 'cart-navigated':
+      return logEvent(payload.finalUrl && !payload.error ? 'info' : 'warn', 'cart-navigated', {
+        ...base,
+        message:
+          `Navegación a carrito — intento: ${payload.tried || '—'}` +
+          (payload.status ? ` (HTTP ${payload.status})` : '') +
+          (payload.finalUrl ? ` → ${payload.finalUrl}` : '') +
+          (payload.note ? ` · ${payload.note}` : '') +
+          (payload.error ? ` · error: ${payload.error}` : ''),
+      })
+    case 'cart-summary': {
+      if (payload.error) {
+        return logEvent('error', 'cart-summary', {
+          ...base,
+          message: `Error leyendo el resumen del carrito: ${payload.error}.`,
+        })
+      }
+      const hasTotal = Number.isFinite(payload.total)
+      const reasons = [
+        `Detalle del pedido extraído desde ${payload.cartUrl || 'carrito'}:`,
+        `Subtotal: ${fmtMoney(payload.subtotal)} (raw: ${payload.subtotalRaw || '—'})`,
+        `Descuento: ${fmtMoney(payload.discount)} (raw: ${payload.discountRaw || '—'})`,
+        `Impuesto: ${fmtMoney(payload.tax)} (raw: ${payload.taxRaw || '—'})`,
+        `Total: ${fmtMoney(payload.total)} (raw: ${payload.totalRaw || '—'})`,
+      ]
+      if (Array.isArray(payload.rawLines) && payload.rawLines.length) {
+        reasons.push(`Bloque resumen (primeras líneas): ${payload.rawLines.slice(0, 8).join(' | ')}`)
+      }
+      if (!hasTotal && payload.debugSummaryText) {
+        reasons.push(`Texto del bloque priceSummary (debug): ${payload.debugSummaryText.slice(0, 500)}`)
+      }
+      return logEvent(hasTotal ? 'ok' : 'warn', 'cart-summary', {
+        ...base,
+        subtotal: payload.subtotal ?? null,
+        discount: payload.discount ?? null,
+        tax:      payload.tax ?? null,
+        total:    payload.total ?? null,
+        reasons,
+      })
+    }
+    case 'cart-flow-end':
+      return logEvent(payload.ok ? 'ok' : 'warn', 'cart-flow-end', {
+        ...base,
+        reasons: payload.reasons || [],
+        message: payload.ok
+          ? 'Flujo de carrito completado con datos.'
+          : `Flujo de carrito terminó sin datos completos${payload.error ? `: ${payload.error}` : ''}.`,
+      })
+    default:
+      return logEvent('info', stage, { ...base, ...payload })
+  }
+}
 
 app.get('/api/scrap/log', (_req, res) => {
   res.json({ count: scrapeLog.length, entries: scrapeLog.slice(-MAX_LOG) })
@@ -200,7 +327,11 @@ app.post('/api/scrap/run', async (req, res, next) => {
       .filter((r) => r.urlInfo.url)
       .map((r, idx) => {
         const rule     = parsePromo(r.row)
-        const tipoPromo = (r.row.tipo_promo || '').trim()
+        // Defensivo: si el CSV no trae "Tipo Promo", inferimos a partir de
+        // "Promocion marca", qty_max y descuento_marca. Así el flujo de
+        // carrito se dispara correctamente incluso en corridas en batch
+        // desde datasets "pelados".
+        const tipoPromo = resolveTipoPromo(r.row)
         const cartFlow  = needsCart(tipoPromo)
         return {
           id:  r.row.sku || `row-${idx}`,
@@ -230,6 +361,10 @@ app.post('/api/scrap/run', async (req, res, next) => {
     const runner = config.mockMode ? scrapeManyMock : scrapeMany
     const scrapeResults = await runner(tasks, {
       concurrency: config.concurrency,
+      // Eventos en vivo del flujo de carrito (Tier Price / Obsequios / Pack):
+      // cada paso del scraper se registra en el log para que el usuario vea
+      // exactamente qué datos del detalle del pedido se trajeron.
+      onCartEvent: (stage, payload) => logCartEvent(batchId, stage, payload),
       onProgress: (done, total, lastResult) => {
         logEvent(lastResult?.ok ? 'ok' : 'warn', 'row-fetched', {
           batchId,
@@ -278,6 +413,158 @@ app.post('/api/scrap/run', async (req, res, next) => {
 })
 
 // Scrap de una sola fila (para botones de "re-scrap" individual)
+// ──────────────────────────────────────────────────────────────────────────
+// /api/scrap/debug — corre UN solo SKU con trazas completas (screenshots +
+// eventos) y devuelve la línea de tiempo en la respuesta, pensado para el
+// panel de diagnóstico paso-a-paso del frontend.
+//
+// Body: { row }            → la fila del CSV (mismo shape que /single)
+// Resp: {
+//   sku, url, urlInfo,
+//   events: [{ stage, payload, ts }],
+//   snapshots: [{ label, description, file, url, takenAt }],
+//   scrape,                → resultado crudo de scrapeSingle
+//   verdict,               → clasificación
+//   cart,                  → scrape.data.cart (si aplicó flujo de carrito)
+//   elapsedMs,
+//   mode,
+// }
+// ──────────────────────────────────────────────────────────────────────────
+app.post('/api/scrap/debug', async (req, res, next) => {
+  try {
+    const row = req.body?.row
+    if (!row) return res.status(400).json({ error: 'row requerido (con sku y datos del CSV)' })
+    const started = Date.now()
+    const batchId = `debug-${row.sku || 'row'}-${started}`
+
+    // Limpia los PNG del run anterior — la carpeta se satura rápido si no.
+    // Ocurre antes de cualquier snap() nuevo, así que sólo borramos historia.
+    await clearDebugDir()
+
+    logEvent('info', 'debug-start', {
+      batchId,
+      sku:    row.sku || null,
+      nombre: row.nombre_producto || null,
+      tipoPromo:         row.tipo_promo || null,
+      tipoPromoResolved: resolveTipoPromo(row) || null,
+    })
+
+    // Recolectamos los eventos del scraper en orden cronológico para devolver
+    // al frontend. Cada stage (cart-flow-start, cart-prescription, cart-qty,
+    // cart-add-button, cart-added, cart-navigated, cart-summary, etc.) queda
+    // registrado con su timestamp y payload.
+    const events = []
+    const snapshots = []
+
+    const urlInfo = await resolveURL(row)
+    if (!urlInfo.url) {
+      return res.json({
+        sku: row.sku || null,
+        url: null, urlInfo,
+        events:   [{ stage: 'no-url', ts: new Date().toISOString(), payload: { note: 'Este SKU no tiene URL mapeada.' } }],
+        snapshots: [],
+        scrape:   null,
+        verdict:  null,
+        cart:     null,
+        elapsedMs: Date.now() - started,
+        mode:     config.mockMode ? 'mock' : 'live',
+      })
+    }
+
+    const rule = parsePromo(row)
+    const needsCart = (t) => t === 'tier-price' || t === 'obsequios' || t === 'pack'
+    const tipoPromo = resolveTipoPromo(row)
+    const cartFlow  = needsCart(tipoPromo)
+    const qtyTarget = cartFlow
+      ? (Number.isFinite(parseFloat(row.qty_max)) ? parseFloat(row.qty_max) : 1)
+      : null
+
+    // Recolector compartido de eventos — se usa para todos los intentos.
+    // Así el frontend ve la línea de tiempo completa, incluyendo los
+    // reintentos `cart-retry` / `cart-retry-exhausted` emitidos por scrapeMany.
+    const collectEvent = (stage, payload) => {
+      const ts = new Date().toISOString()
+      events.push({ stage, ts, payload })
+      if (stage === 'cart-snapshot' && payload?.file) {
+        snapshots.push({
+          label:       payload.label,
+          description: payload.description || null,
+          file:        payload.file,
+          url:         `/debug/cart/${payload.file}`,
+          takenAt:     payload.takenAt || Date.now(),
+        })
+      }
+      logCartEvent(batchId, stage, {
+        sku: row.sku, nombre_producto: row.nombre_producto, ...payload,
+      })
+    }
+
+    let scrape
+    if (config.mockMode) {
+      // En mock no tiene sentido reintentar (es determinístico y rápido).
+      scrape = await scrapeSingleMock(urlInfo.url, {
+        sku: row.sku,
+        nombre_producto: row.nombre_producto,
+        selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+        cartFlow,
+        qtyTarget,
+        onCartEvent: collectEvent,
+      })
+    } else {
+      // En modo real, delegamos a scrapeMany para heredar la política de
+      // reintentos (hasta 3 intentos si no se lee el resumen del carrito).
+      // Al construirlo como batch de 1 task con concurrency=1, el usuario
+      // ve los mismos eventos `cart-retry` / `cart-retry-exhausted` que en
+      // el batch grande.
+      const [only] = await scrapeMany([{
+        id:  row.sku || 'debug',
+        url: urlInfo.url,
+        selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+        cartFlow,
+        qtyTarget,
+        meta: { sku: row.sku, nombre_producto: row.nombre_producto },
+      }], {
+        concurrency: 1,
+        onCartEvent: collectEvent,
+      })
+      scrape = only
+    }
+
+    const verdict = classify({ row, scrape, urlInfo })
+    const cart = scrape?.data?.cart || null
+
+    logEvent(
+      verdict?.severity === 'ok' ? 'ok' :
+      verdict?.severity === 'error' ? 'error' : 'warn',
+      'debug-verdict',
+      {
+        batchId,
+        sku:      row.sku || null,
+        verdict:  verdict?.verdict || 'unknown',
+        reasons:  verdict?.reasons || [],
+        cartOk:   !!cart?.ok,
+        elapsedMs: Date.now() - started,
+      },
+    )
+
+    res.json({
+      sku:       row.sku || null,
+      url:       urlInfo.url,
+      urlInfo,
+      events,
+      snapshots,
+      scrape,
+      verdict,
+      cart,
+      elapsedMs: Date.now() - started,
+      mode:      config.mockMode ? 'mock' : 'live',
+    })
+  } catch (e) {
+    logEvent('error', 'debug-error', { message: e?.message || String(e) })
+    next(e)
+  }
+})
+
 app.post('/api/scrap/single', async (req, res, next) => {
   try {
     const row = req.body?.row
@@ -290,18 +577,49 @@ app.post('/api/scrap/single', async (req, res, next) => {
       const single = config.mockMode ? scrapeSingleMock : scrapeSingle
       const rule = parsePromo(row)
       const needsCart = (t) => t === 'tier-price' || t === 'obsequios' || t === 'pack'
-      const tipoPromo = (row.tipo_promo || '').trim()
+      const tipoPromo = resolveTipoPromo(row)
       const cartFlow  = needsCart(tipoPromo)
       const qtyTarget = cartFlow
         ? (Number.isFinite(parseFloat(row.qty_max)) ? parseFloat(row.qty_max) : 1)
         : null
-      scrape = await single(urlInfo.url, {
-        sku: row.sku,
-        nombre_producto: row.nombre_producto,
-        selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
-        cartFlow,
-        qtyTarget,
-      })
+      // Usamos scrapeMany (con 1 sola task) para heredar la política de
+      // reintentos del flujo de carrito — hasta 3 intentos si no llegamos a
+      // leer el resumen. En productos sin cartFlow no hay retry, así que el
+      // costo es el mismo que llamar scrapeSingle directo.
+      if (config.mockMode) {
+        scrape = await single(urlInfo.url, {
+          sku: row.sku,
+          nombre_producto: row.nombre_producto,
+          selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+          cartFlow,
+          qtyTarget,
+          onCartEvent: (stage, payload) =>
+            logCartEvent(`single-${Date.now()}`, stage, {
+              sku: row.sku,
+              nombre_producto: row.nombre_producto,
+              ...payload,
+            }),
+        })
+      } else {
+        const batchId = `single-${row.sku || Date.now()}`
+        const [only] = await scrapeMany([{
+          id: row.sku || 'row',
+          url: urlInfo.url,
+          selectTierQty: rule.tipo === 'volumen' && !cartFlow ? rule.volumen?.buy : null,
+          cartFlow,
+          qtyTarget,
+          meta: { sku: row.sku, nombre_producto: row.nombre_producto },
+        }], {
+          concurrency: 1,
+          onCartEvent: (stage, payload) =>
+            logCartEvent(batchId, stage, {
+              sku: row.sku,
+              nombre_producto: row.nombre_producto,
+              ...payload,
+            }),
+        })
+        scrape = only
+      }
     } else {
       logEvent('warn', 'row-skip-no-url', { sku: row.sku || null, nombre: row.nombre_producto || null })
     }

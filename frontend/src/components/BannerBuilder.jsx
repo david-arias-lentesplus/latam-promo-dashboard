@@ -1,8 +1,45 @@
 import { useMemo, useState } from 'react'
-import { Copy, Send, ExternalLink, LayoutGrid, Tag } from 'lucide-react'
+import { Copy, Send, ExternalLink, LayoutGrid, Tag, Calendar, Clock, AlertTriangle } from 'lucide-react'
+import { differenceInCalendarDays } from 'date-fns'
 import { PAIS_NOMBRES, FABRICANTE_DISPLAY } from '../data/mockData'
-import { formatDate, getPromoStatus } from '../utils/dateUtils'
+import { formatDate, getPromoStatus, parseDate } from '../utils/dateUtils'
 import ProductImage from './ProductImage'
+
+// ---- Días restantes hasta fecha_fin ---------------------------------------
+// Devuelve número de días de calendario desde hoy hasta la fecha_fin.
+//   - positivo: faltan N días para expirar
+//   - 0        : expira hoy
+//   - negativo : ya expiró
+//   - null     : sin fecha parseable
+const daysUntilEnd = (fechaFin) => {
+  const end = parseDate(fechaFin)
+  if (!end) return null
+  return differenceInCalendarDays(end, new Date())
+}
+
+// ---- Duración total de la promo (fecha_fin - fecha_inicio) ----------------
+const promoDurationDays = (fechaInicio, fechaFin) => {
+  const s = parseDate(fechaInicio)
+  const e = parseDate(fechaFin)
+  if (!s || !e) return null
+  return differenceInCalendarDays(e, s) + 1 // inclusivo
+}
+
+// ---- Clasificación de urgencia por fecha_fin ------------------------------
+//   - expirado  : ya pasó fecha_fin
+//   - expira-hoy: 0 días
+//   - urgente   : 1-3 días restantes  (← pedido del usuario)
+//   - pronto    : 4-7 días
+//   - normal    : >7 días
+//   - sin-fecha : null
+const urgencyBucket = (daysLeft) => {
+  if (daysLeft === null) return 'sin-fecha'
+  if (daysLeft < 0)  return 'expirado'
+  if (daysLeft === 0) return 'expira-hoy'
+  if (daysLeft <= 3)  return 'urgente'
+  if (daysLeft <= 7)  return 'pronto'
+  return 'normal'
+}
 
 // ---------------------------------------------------------------------------
 // Home Slider
@@ -125,6 +162,23 @@ export default function BannerBuilder({ data, selectedPais }) {
     [modules]
   )
 
+  // 4) Promociones que expiran en ≤3 días (pedido del usuario).
+  //    Usamos min(daysLeft) por módulo para listar laboratorios afectados.
+  const expiringSoon = useMemo(() => {
+    const items = visible
+      .map((it) => ({ ...it, __d: daysUntilEnd(it.fecha_fin) }))
+      .filter((it) => it.__d !== null && it.__d >= 0 && it.__d <= 3)
+    const byFab = new Map()
+    for (const it of items) {
+      const fab = it.fabricante || '—'
+      if (!byFab.has(fab) || it.__d < byFab.get(fab).__d) byFab.set(fab, it)
+    }
+    return {
+      count:  items.length,
+      fabs:   [...byFab.values()].sort((a, b) => a.__d - b.__d),
+    }
+  }, [visible])
+
   const paisNombre = PAIS_NOMBRES[selectedPais] || 'LATAM'
 
   const buildCopy = (item, groupCopy) =>
@@ -163,6 +217,42 @@ export default function BannerBuilder({ data, selectedPais }) {
         </p>
       </div>
 
+      {/* Aviso global de promos por vencer (≤3 días). Se muestra sólo si
+          hay alguna — de lo contrario no ensucia el header. */}
+      {expiringSoon.count > 0 && (
+        <div
+          className="rounded-xl border p-4 flex items-start gap-3"
+          style={{ background: '#FEF3C7', borderColor: '#FDE68A', color: '#92400E' }}
+        >
+          <AlertTriangle size={18} className="mt-0.5 shrink-0" />
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-bold">
+              {expiringSoon.count} promoción{expiringSoon.count === 1 ? '' : 'es'} por vencer (≤ 3 días)
+            </p>
+            <p className="text-xs mt-0.5 opacity-90">
+              Laboratorios con urgencia:&nbsp;
+              {expiringSoon.fabs.slice(0, 6).map((it, i) => {
+                const name = FABRICANTE_DISPLAY[it.fabricante] || it.fabricante
+                const suffix =
+                  it.__d === 0 ? 'hoy'
+                  : it.__d === 1 ? 'mañana'
+                  : `${it.__d}d`
+                return (
+                  <span key={it.fabricante}>
+                    {i > 0 && <span className="opacity-50"> · </span>}
+                    <span className="font-semibold">{name}</span>
+                    <span className="opacity-70"> ({suffix})</span>
+                  </span>
+                )
+              })}
+              {expiringSoon.fabs.length > 6 && (
+                <span className="opacity-70"> · +{expiringSoon.fabs.length - 6} más</span>
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Módulos */}
       {modules.length === 0 ? (
         <div className="card text-center py-12">
@@ -177,9 +267,34 @@ export default function BannerBuilder({ data, selectedPais }) {
         <div className="space-y-6">
           {modules.map((g) => {
             const top = g.items[0]
-            const rest = g.items.slice(1, 4) // hasta 3 adicionales al top
+            // Mostramos TODOS los productos restantes (antes estaban limitados
+            // a 3 con slice(1, 4) — el usuario pidió traer todas las promos).
+            const rest = g.items.slice(1)
             const displayName = FABRICANTE_DISPLAY[g.fabricante] || g.fabricante
             const label = promoLabel(g.copy, g.pct)
+
+            // --- Urgencia del módulo: ¿hay items que expiran en ≤3 días? ----
+            // Calculamos la info de fecha más urgente del grupo para pintar
+            // un aviso al top del módulo. El usuario pidió: "mensaje avisando
+            // cuáles promo terminan pronto o al menos con tres días de
+            // diferencia".
+            const itemsWithDays = g.items.map((it) => ({
+              ...it,
+              __daysLeft: daysUntilEnd(it.fecha_fin),
+              __duration: promoDurationDays(it.fecha_inicio, it.fecha_fin),
+            }))
+            const minDaysLeft = itemsWithDays
+              .map((it) => it.__daysLeft)
+              .filter((d) => d !== null && d >= 0)
+              .reduce((min, d) => (min === null || d < min ? d : min), null)
+            const groupUrgency = urgencyBucket(minDaysLeft)
+            // Set con los ids de los items que entran en la ventana ≤3 días
+            // para resaltarlos visualmente dentro de la lista.
+            const urgentItemIds = new Set(
+              itemsWithDays
+                .filter((it) => it.__daysLeft !== null && it.__daysLeft >= 0 && it.__daysLeft <= 3)
+                .map((it) => it.id)
+            )
 
             return (
               <div key={`${g.fabricante}::${g.promoKey}`} className="card p-0 overflow-hidden">
@@ -218,6 +333,29 @@ export default function BannerBuilder({ data, selectedPais }) {
                   </div>
                 </div>
 
+                {/* Aviso de urgencia — el usuario lo pidió explícito: si hay
+                    items que terminan en ≤3 días, mostrar un banner bien
+                    visible sobre el contenido del módulo. */}
+                {(groupUrgency === 'urgente' || groupUrgency === 'expira-hoy') && (
+                  <div
+                    className="px-5 py-2.5 flex items-center gap-2 border-b"
+                    style={{
+                      background: '#FEF3C7',
+                      borderColor: '#FDE68A',
+                      color: '#92400E',
+                    }}
+                  >
+                    <AlertTriangle size={14} className="shrink-0" />
+                    <p className="text-xs font-semibold">
+                      {groupUrgency === 'expira-hoy'
+                        ? `⚠ ¡Esta promo expira hoy! Últimas horas para aprovecharla.`
+                        : minDaysLeft === 1
+                          ? `⚠ Esta promo termina MAÑANA (1 día restante). Urgente.`
+                          : `⚠ Esta promo termina en ${minDaysLeft} días. Aviso temprano.`}
+                    </p>
+                  </div>
+                )}
+
                 <div className="grid md:grid-cols-3 gap-4 p-5">
                   {/* Producto estrella + Texto Sugerido */}
                   <div className="md:col-span-1 space-y-3">
@@ -253,9 +391,57 @@ export default function BannerBuilder({ data, selectedPais }) {
                           )}
                         </div>
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-2">
-                        Vigencia: {formatDate(top.fecha_inicio)} → {formatDate(top.fecha_fin)}
-                      </p>
+                      {/* Bloque de vigencia RESALTADO — el usuario pidió
+                          destacar las fechas. Mostramos inicio → fin, duración
+                          total y días restantes con color según urgencia. */}
+                      {(() => {
+                        const daysLeft = daysUntilEnd(top.fecha_fin)
+                        const duration = promoDurationDays(top.fecha_inicio, top.fecha_fin)
+                        const bucket = urgencyBucket(daysLeft)
+                        const bg  = bucket === 'urgente' || bucket === 'expira-hoy' ? '#FEF3C7' : bucket === 'pronto' ? '#FEF9C3' : '#F1F5F9'
+                        const fg  = bucket === 'urgente' || bucket === 'expira-hoy' ? '#92400E' : bucket === 'pronto' ? '#854D0E' : '#334155'
+                        const bd  = bucket === 'urgente' || bucket === 'expira-hoy' ? '#FDE68A' : bucket === 'pronto' ? '#FDE68A' : '#E2E8F0'
+                        return (
+                          <div
+                            className="mt-3 rounded-lg px-3 py-2 border"
+                            style={{ background: bg, borderColor: bd, color: fg }}
+                          >
+                            <p className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 opacity-80">
+                              <Calendar size={10} />
+                              Vigencia
+                            </p>
+                            <p className="text-xs font-bold leading-tight mt-0.5">
+                              {formatDate(top.fecha_inicio)} → {formatDate(top.fecha_fin)}
+                            </p>
+                            <p className="text-[11px] mt-1 flex items-center gap-1.5 flex-wrap">
+                              <Clock size={10} className="opacity-70" />
+                              {duration !== null && (
+                                <span className="font-semibold">
+                                  {duration} día{duration === 1 ? '' : 's'}
+                                </span>
+                              )}
+                              {daysLeft !== null && daysLeft >= 0 && (
+                                <>
+                                  <span className="opacity-40">·</span>
+                                  <span className="font-bold">
+                                    {daysLeft === 0
+                                      ? 'EXPIRA HOY'
+                                      : daysLeft === 1
+                                        ? 'termina MAÑANA'
+                                        : `${daysLeft} días restantes`}
+                                  </span>
+                                </>
+                              )}
+                              {daysLeft !== null && daysLeft < 0 && (
+                                <>
+                                  <span className="opacity-40">·</span>
+                                  <span className="font-bold">expirada</span>
+                                </>
+                              )}
+                            </p>
+                          </div>
+                        )
+                      })()}
                     </div>
 
                     {/* Texto Sugerido */}
@@ -301,10 +487,16 @@ export default function BannerBuilder({ data, selectedPais }) {
                       {rest.map((item, i) => {
                         const status = getPromoStatus(item.fecha_inicio, item.fecha_fin)
                         const isLive = status === 'activo' || status === 'expira-pronto'
+                        const daysLeft = daysUntilEnd(item.fecha_fin)
+                        const isUrgent = urgentItemIds.has(item.id)
                         return (
                           <div
                             key={item.id}
-                            className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100 hover:bg-gray-100 transition-colors"
+                            className={`flex items-center gap-3 p-3 rounded-xl border transition-colors ${
+                              isUrgent
+                                ? 'bg-amber-50 border-amber-200 hover:bg-amber-100'
+                                : 'bg-gray-50 border-gray-100 hover:bg-gray-100'
+                            }`}
                           >
                             <ProductImage
                               src={item.url_image}
@@ -328,6 +520,16 @@ export default function BannerBuilder({ data, selectedPais }) {
                                 >
                                   {isLive ? 'LIVE' : status.toUpperCase()}
                                 </span>
+                                {isUrgent && (
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-800 flex items-center gap-0.5">
+                                    <AlertTriangle size={9} />
+                                    {daysLeft === 0
+                                      ? 'HOY'
+                                      : daysLeft === 1
+                                        ? 'MAÑANA'
+                                        : `${daysLeft}D`}
+                                  </span>
+                                )}
                                 {!item.sku && (
                                   <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500" title="Promoción sin SKU asignado">
                                     SIN SKU
@@ -340,6 +542,18 @@ export default function BannerBuilder({ data, selectedPais }) {
                                   {item.promocion_marca}
                                 </p>
                               )}
+                              {/* Línea de vigencia resaltada en la fila */}
+                              <p className={`text-[10px] mt-1 flex items-center gap-1 font-medium ${
+                                isUrgent ? 'text-amber-800' : 'text-gray-500'
+                              }`}>
+                                <Calendar size={9} className="opacity-70" />
+                                {formatDate(item.fecha_inicio)} → {formatDate(item.fecha_fin)}
+                                {daysLeft !== null && daysLeft >= 0 && (
+                                  <span className={`ml-1 font-bold ${isUrgent ? 'text-amber-900' : 'text-gray-600'}`}>
+                                    · {daysLeft === 0 ? 'expira HOY' : daysLeft === 1 ? 'termina mañana' : `${daysLeft}d restantes`}
+                                  </span>
+                                )}
+                              </p>
                             </div>
                             <div className="text-right shrink-0">
                               <p className="text-xs font-bold text-gray-800">

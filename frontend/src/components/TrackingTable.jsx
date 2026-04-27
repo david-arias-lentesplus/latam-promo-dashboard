@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   Search, Filter, AlertTriangle, CheckCircle, Clock, Image,
   MessageSquare, Radar, Loader2, X, Link2, Wifi, WifiOff, FileText, Trash2,
-  ExternalLink,
+  ExternalLink, Bug,
 } from 'lucide-react'
 import { getPromoStatus, getStatusConfig, formatDate } from '../utils/dateUtils'
 import { getActiveCount, hasBannerCopy, hasWhatsApp, filterData } from '../utils/filterUtils'
@@ -13,6 +13,8 @@ import UrlMappingsPanel from './UrlMappingsPanel'
 import ProductImage from './ProductImage'
 import TrackingFiltersDrawer from './TrackingFiltersDrawer'
 import ScrapeLogPanel from './ScrapeLogPanel'
+import ScrapeDebugPanel from './ScrapeDebugPanel'
+import BatchResultToast from './BatchResultToast'
 import { PAIS_NOMBRES } from '../data/mockData'
 import {
   useScrapeStore, setScrapeState, clearScrapeState,
@@ -39,10 +41,27 @@ export default function TrackingTable({ data, selectedPais }) {
   const [showUrlPanel, setShowUrlPanel] = useState(false)
   const [showFilters, setShowFilters]   = useState(false)
   const [showLog, setShowLog]           = useState(false)
+  const [showDebug, setShowDebug]       = useState(false)
   const [backend, setBackend] = useState({ ok: false, mode: null })
+  // Toast de resumen: aparece cuando termina un run de scrap con los totales
+  // OK / discrepancias / errores. Separado del banner en línea para que se vea
+  // incluso si el usuario ya scrolleó al fondo de la tabla.
+  const [batchToast, setBatchToast] = useState(null)
 
   // Filtros avanzados (persisten en localStorage a través del store).
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
+
+  // Set de ids seleccionados con los checkboxes. Si hay al menos uno, el
+  // botón "Begin Scrap" solo procesará las filas marcadas.
+  const [selectedIds, setSelectedIds] = useState(() => new Set())
+  const toggleSelected = (id) => {
+    setSelectedIds((prev) => {
+      const n = new Set(prev)
+      if (n.has(id)) n.delete(id); else n.add(id)
+      return n
+    })
+  }
+  const clearSelection = () => setSelectedIds(new Set())
 
   // Resultados del scrape — globales, compartidos con Dashboard y persistidos.
   const store = useScrapeStore()
@@ -81,6 +100,35 @@ export default function TrackingTable({ data, selectedPais }) {
     })
   }, [data, selectedPais, filters, search, filterStatus])
 
+  // Opciones de Fabricante derivadas del dataset filtrado por país — así
+  // el dropdown sólo muestra laboratorios que realmente tienen productos en
+  // ese país.
+  const fabricanteOptions = useMemo(() => {
+    const pool = selectedPais && selectedPais !== 'Todos'
+      ? data.filter((d) => d.pais === selectedPais)
+      : data
+    const set = new Set(pool.map((d) => d.fabricante).filter(Boolean))
+    return ['Todos', ...Array.from(set).sort()]
+  }, [data, selectedPais])
+
+  // Slice visible (primeras 50) — usado por "Seleccionar todos" para que el
+  // checkbox del header solo abarque lo que el usuario está viendo.
+  const visibleRows = useMemo(() => filtered.slice(0, 50), [filtered])
+  const allVisibleSelected =
+    visibleRows.length > 0 && visibleRows.every((r) => selectedIds.has(r.id))
+  const someVisibleSelected = !allVisibleSelected && visibleRows.some((r) => selectedIds.has(r.id))
+  const toggleAllVisible = () => {
+    setSelectedIds((prev) => {
+      const n = new Set(prev)
+      if (allVisibleSelected) {
+        visibleRows.forEach((r) => n.delete(r.id))
+      } else {
+        visibleRows.forEach((r) => n.add(r.id))
+      }
+      return n
+    })
+  }
+
   const activeCount = getActiveCount(data.filter(d => !selectedPais || selectedPais === 'Todos' || d.pais === selectedPais))
   const discrepancias = scrapeResults?.discrepancias ?? 0
   const syncSuccess = scrapeResults
@@ -97,11 +145,22 @@ export default function TrackingTable({ data, selectedPais }) {
 
   // Llama al scraper. Si el backend Playwright está arriba, usa 'remote'
   // (Chromium real contra lentesplus.com); de lo contrario cae a mock.
+  //
+  // Orden de precedencia sobre qué se scrapea:
+  //   1. Si hay filas marcadas con checkbox → sólo esas (respeta selección
+  //      del usuario, incluso entre páginas).
+  //   2. Si hay filtros aplicados → todas las filas filtradas (cap 120).
+  //   3. Sin selección ni filtros → todo el dataset del país actual.
   const beginScrap = async () => {
-    // El usuario quiere procesar justamente lo que ve; si no hay filtros
-    // aplicados, procesamos todo el dataset visible.
-    const sample = filtered.length > 0 ? filtered : data
-    const subset = sample.slice(0, 120) // cap para UI responsiva
+    let subset
+    if (selectedIds.size > 0) {
+      // Filas marcadas explícitamente por el usuario.
+      subset = data.filter((d) => selectedIds.has(d.id))
+    } else {
+      const sample = filtered.length > 0 ? filtered : data
+      subset = sample.slice(0, 120) // cap para UI responsiva
+    }
+    if (subset.length === 0) return
 
     setScraping(true)
     setScrapeProgress(0)
@@ -115,14 +174,17 @@ export default function TrackingTable({ data, selectedPais }) {
       },
     })
     const summary = summarize(verdicts)
+    const ranAt = Date.now()
     // Persistimos en el store global (lo usa Dashboard y se sobrevive al
     // cambio de pestaña).
     setScrapeState({
       verdicts,
-      ranAt:   Date.now(),
+      ranAt,
       summary: { ...summary, mode },
     })
     setScraping(false)
+    // Toast de resumen: se muestra una sola vez al finalizar cada batch.
+    setBatchToast({ ...summary, mode, ranAt })
   }
 
   const cancelScrape = () => {
@@ -177,6 +239,14 @@ export default function TrackingTable({ data, selectedPais }) {
               Log del scrap
             </button>
             <button
+              onClick={() => setShowDebug(true)}
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl hover:bg-amber-100 transition-colors"
+              title="Diagnóstico paso-a-paso de un solo SKU con screenshots"
+            >
+              <Bug size={14} />
+              Debug SKU
+            </button>
+            <button
               onClick={() => setShowFilters(true)}
               className="relative flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
             >
@@ -188,19 +258,33 @@ export default function TrackingTable({ data, selectedPais }) {
                 </span>
               )}
             </button>
-            <button
-              onClick={scraping ? cancelScrape : beginScrap}
-              disabled={data.length === 0}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: scraping ? '#D32F2F' : '#0A192F' }}
-              title={
-                scraping
-                  ? 'Cancelar el scrap en curso'
-                  : `Analiza las ${Math.min(120, filtered.length)} filas filtradas y verifica que las promos estén vigentes`
-              }
-            >
-              {scraping ? <><X size={14} />Cancelar Scrap</> : <><Radar size={14} />Begin Scrap</>}
-            </button>
+            {(() => {
+              const scrapCount = selectedIds.size > 0
+                ? selectedIds.size
+                : Math.min(120, (filtered.length > 0 ? filtered.length : data.length))
+              const scrapLabel = selectedIds.size > 0
+                ? `Scrap · ${selectedIds.size} seleccionado${selectedIds.size === 1 ? '' : 's'}`
+                : 'Begin Scrap'
+              return (
+                <button
+                  onClick={scraping ? cancelScrape : beginScrap}
+                  disabled={data.length === 0 || scrapCount === 0}
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{ background: scraping ? '#D32F2F' : '#0A192F' }}
+                  title={
+                    scraping
+                      ? 'Cancelar el scrap en curso'
+                      : selectedIds.size > 0
+                        ? `Analiza solo las ${selectedIds.size} filas seleccionadas`
+                        : `Analiza las ${scrapCount} filas filtradas y verifica que las promos estén vigentes`
+                  }
+                >
+                  {scraping
+                    ? <><X size={14} />Cancelar Scrap</>
+                    : <><Radar size={14} />{scrapLabel}</>}
+                </button>
+              )
+            })()}
           </div>
         </div>
       </div>
@@ -217,6 +301,30 @@ export default function TrackingTable({ data, selectedPais }) {
         />
       )}
       {showLog && <ScrapeLogPanel onClose={() => setShowLog(false)} />}
+      {/* Toast de resultado del último batch de scrap */}
+      <BatchResultToast
+        result={batchToast}
+        onClose={() => setBatchToast(null)}
+        onFilterIssues={() => {
+          // Limpia la selección manual y activa el filtro "discrepancia" para
+          // que la tabla resalte solo los veredictos con mismatch/error.
+          setSelectedIds(new Set())
+          setFilterStatus('Todos')
+          setSearch('')
+          setBatchToast(null)
+          // Scroll al tope para que las primeras filas (que van a ser las
+          // discrepancias, ya que el resaltado rojo las distingue) sean
+          // visibles.
+          if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+      />
+      {showDebug && (
+        <ScrapeDebugPanel
+          onClose={() => setShowDebug(false)}
+          rows={data}
+          initialSku="31CVBF104"
+        />
+      )}
 
       {/* Scrape progress / results banner */}
       {(scraping || scrapeResults) && (
@@ -313,7 +421,33 @@ export default function TrackingTable({ data, selectedPais }) {
               <span className="text-gray-400">· suman el % total mostrado a la derecha</span>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap justify-end">
+            {/* Filtro por Fabricante (laboratorio) directo en el header */}
+            <select
+              value={filters.fabricante || 'Todos'}
+              onChange={(e) => setFilters({ ...filters, fabricante: e.target.value })}
+              className="filter-select"
+              title="Filtrar por laboratorio/fabricante — también limita lo que el scrap procesa"
+            >
+              {fabricanteOptions.map((f) => (
+                <option key={f} value={f}>
+                  {f === 'Todos' ? 'Todos los laboratorios' : f}
+                </option>
+              ))}
+            </select>
+
+            {/* Filtro por SKU — parcial, mismo behavior que el drawer */}
+            <div className="relative">
+              <input
+                type="text"
+                value={filters.sku || ''}
+                onChange={(e) => setFilters({ ...filters, sku: e.target.value })}
+                placeholder="SKU específico..."
+                className="pl-3 pr-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 w-40"
+                title="Filtra por SKU (coincidencia parcial) — también limita el scrap"
+              />
+            </div>
+
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
@@ -321,7 +455,7 @@ export default function TrackingTable({ data, selectedPais }) {
                 placeholder="Search brand, country..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="pl-8 pr-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 w-52"
+                className="pl-8 pr-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 w-48"
               />
             </div>
             <select
@@ -336,6 +470,42 @@ export default function TrackingTable({ data, selectedPais }) {
               <option value="pendiente">Pendientes</option>
             </select>
           </div>
+        </div>
+
+        {/* Barra de selección — aparece cuando hay filas marcadas con el
+            checkbox y permite limpiar la selección o seleccionar todas las
+            visibles. La selección manda sobre los filtros al hacer scrap. */}
+        <div className="flex items-center gap-3 mb-3 pl-1">
+          <label className="flex items-center gap-2 text-xs font-medium text-gray-600 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={allVisibleSelected}
+              ref={(el) => { if (el) el.indeterminate = someVisibleSelected }}
+              onChange={toggleAllVisible}
+              className="rounded border-gray-300 w-4 h-4"
+            />
+            <span>
+              {allVisibleSelected
+                ? 'Deseleccionar todos los visibles'
+                : someVisibleSelected
+                  ? `${visibleRows.filter((r) => selectedIds.has(r.id)).length} seleccionados en esta vista`
+                  : 'Seleccionar todos los visibles'}
+            </span>
+          </label>
+
+          {selectedIds.size > 0 && (
+            <>
+              <span className="text-xs text-slate-700 font-semibold">
+                {selectedIds.size} fila{selectedIds.size > 1 ? 's' : ''} seleccionada{selectedIds.size > 1 ? 's' : ''} para scrap
+              </span>
+              <button
+                onClick={clearSelection}
+                className="text-xs text-gray-500 hover:text-red-600 underline"
+              >
+                Limpiar selección
+              </button>
+            </>
+          )}
         </div>
 
         <div className="space-y-2 max-h-[32rem] overflow-y-auto pr-1">
@@ -367,6 +537,25 @@ export default function TrackingTable({ data, selectedPais }) {
                 className={`rounded-xl border transition-all ${rowClass}`}
               >
               <div className="flex items-center gap-4 px-4 py-3">
+                {/* Checkbox de selección — si hay al menos uno marcado, el
+                    botón Begin Scrap sólo procesa estas filas. */}
+                <label
+                  className="shrink-0 cursor-pointer p-1 -m-1"
+                  title={
+                    selectedIds.has(item.id)
+                      ? 'Quitar de la selección de scrap'
+                      : 'Marcar para incluir en el próximo scrap'
+                  }
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.has(item.id)}
+                    onChange={() => toggleSelected(item.id)}
+                    className="w-4 h-4 rounded border-gray-300 accent-slate-900"
+                  />
+                </label>
+
                 {/* Imagen */}
                 <ProductImage
                   src={item.url_image}
@@ -388,8 +577,28 @@ export default function TrackingTable({ data, selectedPais }) {
 
                 {/* Producto */}
                 <div className="w-48 shrink-0 min-w-0">
-                  <p className="text-sm font-semibold text-gray-800 truncate">{item.nombre_producto}</p>
-                  <p className="text-xs text-gray-400 truncate">{item.nombre_campana}</p>
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-gray-800 hover:text-slate-900 hover:underline truncate block"
+                      title={`Abrir ficha en lentesplus.com: ${item.url}`}
+                    >
+                      {item.nombre_producto}
+                    </a>
+                  ) : (
+                    <p className="text-sm font-semibold text-gray-800 truncate">{item.nombre_producto}</p>
+                  )}
+                  {/* SKU + campaña: SKU visible al usuario para hacer debug
+                      rápido — ej: "34LML103 - Abril orgánico". */}
+                  <p className="text-xs text-gray-400 truncate">
+                    {item.sku && (
+                      <span className="font-mono font-semibold text-gray-500">{item.sku}</span>
+                    )}
+                    {item.sku && item.nombre_campana ? ' - ' : ''}
+                    {item.nombre_campana}
+                  </p>
                 </div>
 
                 {/* Promoción Marca (copy) */}
@@ -574,6 +783,35 @@ function ScrapeDetails({ hit }) {
     'pack':       'Pack',
   }[rule.tipoPromo] || null
 
+  // ── Badge de "match de descuento" ──────────────────────────────────────
+  // Cuando hay flujo de carrito con resumen leído, comparamos el descuento
+  // observado contra el esperado y calculamos un % de cumplimiento, para
+  // que el operador vea de un vistazo si la promo se está aplicando bien.
+  //   matchPct = 100 - |obs − exp| / exp · 100    (saturado a 0..100)
+  let discountMatch = null
+  if (isCartFlow && cart && cart.summary && Number.isFinite(obs.expectedDiscount)) {
+    const exp = obs.expectedDiscount
+    const got = Number.isFinite(obs.observedDiscount) ? obs.observedDiscount : 0
+    if (exp > 0) {
+      const diffAbs = Math.abs(got - exp)
+      const pct = Math.max(0, Math.min(100, 100 - (diffAbs / exp) * 100))
+      // Dentro del ±3% monetario => OK
+      const ok = diffAbs / exp <= 0.03
+      discountMatch = {
+        pct:      Math.round(pct * 10) / 10,
+        ok,
+        observed: got,
+        expected: exp,
+        diff:     got - exp,
+      }
+    } else if (exp === 0 && got > 0) {
+      // El sitio descuenta pero no esperábamos nada — sobredescuento.
+      discountMatch = { pct: 0, ok: false, observed: got, expected: 0, diff: got }
+    } else if (exp === 0 && got === 0) {
+      discountMatch = { pct: 100, ok: true, observed: 0, expected: 0, diff: 0 }
+    }
+  }
+
   return (
     <div className={`mx-4 mb-3 rounded-lg border px-3 py-2 text-xs ${severityColor}`}>
       <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -588,6 +826,26 @@ function ScrapeDetails({ hit }) {
             {rule.tipo === 'volumen'
               ? `Volumen · lleve ${rule.volumen?.buy} pague ${rule.volumen?.pay}`
               : `Unitario · ${rule.descuentoPct ?? '—'}%`}
+          </span>
+        )}
+        {discountMatch && (
+          <span
+            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+              discountMatch.ok
+                ? 'bg-emerald-600 text-white'
+                : discountMatch.pct >= 90
+                  ? 'bg-amber-500 text-white'
+                  : 'bg-red-600 text-white'
+            }`}
+            title={
+              `Observado: $${Math.round(discountMatch.observed).toLocaleString('es-CO')} · ` +
+              `Esperado: $${Math.round(discountMatch.expected).toLocaleString('es-CO')} · ` +
+              `Diferencia: ${discountMatch.diff >= 0 ? '+' : ''}$${Math.round(discountMatch.diff).toLocaleString('es-CO')}`
+            }
+          >
+            {discountMatch.ok
+              ? `Descuento OK · ${discountMatch.pct}%`
+              : `Descuento ${discountMatch.pct}% match`}
           </span>
         )}
         {hit.httpStatus && (

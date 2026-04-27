@@ -13,6 +13,13 @@ export default defineConfig({
         // Si el backend está apagado, dejamos que el frontend reciba el
         // error y caiga al modo mock — sin reventar todo el dev server.
       },
+      // Screenshots del flujo de carrito (Playwright escribe PNG en
+      // backend/data/debug-cart y Express los sirve en /debug/cart/*).
+      // Sin este proxy, las imágenes en ScrapeDebugPanel salen rotas en dev.
+      '/debug': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+      },
       '/sheet-csv': {
         target: 'https://docs.google.com',
         changeOrigin: true,

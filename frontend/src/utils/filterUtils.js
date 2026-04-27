@@ -95,6 +95,49 @@ export const normalizeTipoPromo = (raw) => {
   return ''
 }
 
+// Infiere el tipo de promo a partir de los datos que SÍ están en el CSV
+// (texto de "Promocion marca", "Qty Max promo" y "Descuento marca") cuando
+// no existe una columna explícita "Tipo Promo" — que es el caso real del
+// CSV actual. Devuelve los mismos valores que `normalizeTipoPromo`.
+//
+// Reglas (en orden de prioridad):
+//   1. "lleve X (y) pague Y"             → tier-price
+//   2. "X+Y" ó "promo X+Y"               → tier-price
+//   3. "obsequio" / "regalo"             → obsequios
+//   4. "pack"                            → pack
+//   5. qty_max > 1 (señal fuerte)        → tier-price
+//   6. descuento_marca > 0 (fallback)    → precio-tachado
+export const inferTipoPromo = ({ promocionMarca = '', qtyMax = 1, descuentoMarca = 0 } = {}) => {
+  const s = String(promocionMarca || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[_\-]+/g, ' ')
+    .trim()
+
+  // 1) "lleve N (y) pague M" / "pague M lleve N"
+  if (/lleve\s*\d+\s*(y\s*)?pague\s*\d+/.test(s))  return 'tier-price'
+  if (/pague\s*\d+\s*(y\s*)?lleve\s*\d+/.test(s))  return 'tier-price'
+
+  // 2) "N+M" ó "promo N+M" (3+1, 5+3, etc.)
+  if (/\b\d+\s*\+\s*\d+\b/.test(s))                return 'tier-price'
+
+  // 3) obsequio / regalo
+  if (/obsequio|regalo/.test(s))                   return 'obsequios'
+
+  // 4) pack
+  if (/\bpack\b/.test(s))                          return 'pack'
+
+  // 5) qty_max > 1 — señal fuerte de promo por volumen aunque el copy no lo diga
+  const q = Number(qtyMax)
+  if (Number.isFinite(q) && q > 1)                 return 'tier-price'
+
+  // 6) fallback: si hay descuento unitario → precio tachado
+  const d = Number(descuentoMarca)
+  if (Number.isFinite(d) && d > 0)                 return 'precio-tachado'
+
+  return ''
+}
+
 // Parse CSV row from Google Sheets into app format
 export const parseCSVRow = (row, index) => {
   // La columna "Tipo Promo" es nueva: el usuario puede haberla nombrado de
@@ -104,6 +147,23 @@ export const parseCSVRow = (row, index) => {
     row['Tipo de Promo'] || row['Tipo de promo'] ||
     row['Promo Type']    || row['Promo type']  ||
     ''
+
+  const promocionMarca  = row['Promocion marca'] || ''
+  const qtyMax          = parseFloat(row['Qty Max promo']) || 1
+  const descuentoMarca  = parseFloat(row['Descuento marca']) || 0
+
+  // Si el CSV trae la columna "Tipo Promo" explícita, la respetamos; si no,
+  // la inferimos a partir del texto de la campaña + qty_max + descuento.
+  // Esto es clave para SKUs como 31CVBF104, cuya "Promocion marca" dice
+  // "Promo 3+1 (Lleve 4 y pague 3)" y Qty Max=4 → debe ser tier-price y
+  // disparar el flujo de carrito en el backend.
+  const tipoPromoNormalized = normalizeTipoPromo(tipoPromoRaw)
+  const tipoPromoInferred   = inferTipoPromo({
+    promocionMarca,
+    qtyMax,
+    descuentoMarca,
+  })
+  const tipoPromoFinal = tipoPromoNormalized || tipoPromoInferred
 
   return {
     id: index + 1,
@@ -118,18 +178,21 @@ export const parseCSVRow = (row, index) => {
     fabricante: row['Fabricante'] || row['Proveedor'] || '',
     tipo_uso: inferTipoUso(row['Product Name'] || ''),
     afeccion: inferAfeccion(row['Product Name'] || ''),
-    promocion_marca: row['Promocion marca'] || '',
-    qty_max: parseFloat(row['Qty Max promo']) || 1,
-    descuento_marca: parseFloat(row['Descuento marca']) || 0,
+    promocion_marca: promocionMarca,
+    qty_max: qtyMax,
+    descuento_marca: descuentoMarca,
     descuento_propio: parseFloat(row['Descuento propio']) || 0,
     total_descuento_colP: Math.round((parseFloat(row['Total descuentos']) || 0) * 100),
-    // ── Nuevo: tipo de promo (tag del CSV) ────────────────────────────────
+    // ── Tipo de promo (tag normalizado) ──────────────────────────────────
     // Valores normalizados:
     //   'precio-tachado' → descuento unitario (verificable con precio tachado)
     //   'tier-price' | 'obsequios' | 'pack' → requieren simular compra y
     //                                          leer el resumen del carrito.
-    tipo_promo_raw: tipoPromoRaw || '',
-    tipo_promo:     normalizeTipoPromo(tipoPromoRaw),
+    //
+    // Guardamos también el bruto y el inferido para debuggear desde la UI.
+    tipo_promo_raw:      tipoPromoRaw || '',
+    tipo_promo_inferred: tipoPromoInferred,
+    tipo_promo:          tipoPromoFinal,
   }
 }
 
